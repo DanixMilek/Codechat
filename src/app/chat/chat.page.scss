@@ -1,0 +1,179 @@
+@import "~highlight.js/styles/default.css";
+
+
+// Estilos generales
+.title-content {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  margin-right: 50px;
+  flex-wrap: wrap;
+}
+
+.codigo-grupo {
+  margin-left: 5px;
+}
+
+@media (max-width: 300px) {
+  .title-grupo {
+    display: none; 
+  }
+
+  .codigo-grupo {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  ion-title {
+    font-size: var(--ion-font-size-small); 
+  }
+
+  .codigo-grupo {
+    font-size: var(--ion-font-size-small);
+  }
+}
+
+/* Estilo general de la página */
+ion-content {
+  --background: var(--ion-background-color);
+  color: var(--ion-text-color);
+}
+
+/* Barra de la parte superior */
+ion-header {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+
+  ion-toolbar {
+    --background: var(--ion-background-color);
+    --color: var(--ion-text-color);
+    border-bottom: 1px solid var(--ion-border-color);
+  }
+
+  ion-buttons {
+    --color: var(--ion-button-color);
+  }
+}
+
+/* Lista de mensajes */
+ion-list {
+  ion-item {
+    --background: var(--ion-list-item-background);
+    --color: var(--ion-list-item-color);
+    --border-width: 0;
+    --padding-start: 5%;
+    --padding-end: 5%;
+  }
+}
+
+/* Estilos específicos de mensajes */
+.chat-image {
+  max-width: 150px;
+  max-height: 150px;
+}
+
+.message-content {
+  display: flex;
+  width: 100%; // Asegúrate de que este contenedor ocupe todo el ancho disponible
+  margin-top: 5px;
+  margin-bottom: 5px;
+  
+  .message-username {
+    margin-right: 5px;
+    flex: 0 0 auto; // No permitas que el nombre del usuario crezca o se contraiga
+    align-self: flex-start;
+    
+  }
+
+  .message-details-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto; // Permitir que este contenedor crezca y ocupe el espacio restante
+    
+    .message-text {
+      padding-left: 5px;
+      margin-bottom: 5px;
+      word-break: break-word; // Esto permitirá que las palabras largas se rompan si es necesario
+    }
+
+    pre {
+      background-color: var(--ion-list-item-background);  // Un fondo gris claro
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;  // Si el código es muy largo, permite el desplazamiento horizontal
+      overflow-y: auto;  // Si el código es muy alto, permite el desplazamiento vertical
+      max-width: 90%;  // O ajusta según tu preferencia
+      max-height: 200px; // O ajusta según tu preferencia
+      margin: 10px 0;
+      
+      code {
+          font-family: 'Courier New', monospace;  // Un tipo de letra adecuado para código
+          white-space: pre-wrap;  // Mantiene los espacios en blanco y los saltos de línea
+          word-wrap: break-word;  // Rompe las palabras si es necesario para ajustarse al contenedor
+      }
+    }
+  
+    
+  
+
+    audio {
+      width: 60%; // Ajusta este valor según tu preferencia
+      max-width: 250px; // Añade un ancho máximo si lo consideras necesario
+      margin: 10px 0; // Esto añade un margen arriba y abajo para separarlo del texto
+    }    
+
+    video {
+      max-width: 350px; // o el valor que consideres apropiado
+      height: auto;
+      display: block;
+      margin: 10px 0;
+    }    
+    .chat-image, iframe {
+      align-self: flex-start; // Asegura que el contenido multimedia esté alineado a la izquierda, comenzando donde comienza el texto del mensaje
+      margin-top: 5px; // Espacio entre el contenido multimedia y el texto
+      width: 80%;
+      height: 315px; /* Puedes ajustar este valor según tus necesidades */
+    }
+
+    .youtube-wrapper {
+      position: relative;
+      overflow: hidden;
+      width: 60%;
+      padding-top: 46.25%; // Esto es para un aspecto de 16:9
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+    }
+    
+
+  }
+}
+
+
+
+/* Footer donde escribimos y enviamos mensajes */
+ion-footer {
+  --background: var(--ion-footer-background);
+  
+  ion-toolbar {
+    --background: var(--ion-toolbar-background);
+
+    ion-input {
+      --background: var(--ion-input-background);
+      --color: var(--ion-input-color);
+      --placeholder-color: var(--ion-placeholder-color);
+      --border-color: var(--ion-input-border-color);
+    }
+
+    ion-button {
+      --background: var(--ion-button-background);
+      --color: var(--ion-button-color);
+      --border-color: var(--ion-button-border-color);
+    }
+  }
+}

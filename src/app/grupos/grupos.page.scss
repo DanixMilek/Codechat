@@ -1,0 +1,59 @@
+:host {
+    
+    ion-header {
+        --background: var(--ion-background-color);
+        --color: var(--ion-text-color);
+
+        ion-toolbar {
+            --background: var(--ion-background-color);
+            --color: var(--ion-text-color);
+            border-bottom: 1px solid var(--ion-border-color);
+        }
+
+        ion-buttons {
+            --color: var(--ion-text-color);
+        }
+    }
+
+    ion-content {
+        --background: var(--ion-content-background) !important;
+        color: var(--ion-content-color) !important;
+    }
+    
+    ion-list{
+        --background: var(--ion-background-color)!important;
+        --color: var(--ion-text-color)!important;
+    }
+
+    ion-item{
+        --background: var(--ion-background-color)!important;
+        --color: var(--ion-text-color)!important;
+    }
+
+    /*ion-list, ion-item {
+        --ion-background-color: var(--ion-list-background) !important;
+        --ion-color-base: var(--ion-list-base-color) !important;
+        color: var(--ion-list-item-color) !important;
+    }*/
+    
+    ion-button {
+        --background: var(--ion-button-background) !important;
+        --color: var(--ion-button-color) !important;
+        border: 1px solid var(--ion-button-border-color) !important;
+    
+        &:hover, &:active {
+            --background: var(--ion-button-hover-background) !important;
+        }
+    }
+    
+    ion-input, ion-label {
+        --color: var(--ion-input-color) !important;
+        --placeholder-color: var(--ion-placeholder-color) !important;
+        --placeholder-opacity: 1 !important;
+    
+        &::part(native) {
+            caret-color: var(--ion-input-caret-color);
+            border-color: var(--ion-input-border-color);
+        }
+    }
+}

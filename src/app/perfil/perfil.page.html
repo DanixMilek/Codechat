@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item>
+      <ion-label>Nombre de usuario</ion-label>
+      <ion-input [(ngModel)]="username"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label>Color de Mensaje</ion-label>
+      <ion-input [(ngModel)]="chatColor" type="color"></ion-input>
+    </ion-item>
+  
+    
+  
+  
+    
+
+    <ion-item>
+      <ion-label>Estilo de la página</ion-label>
+      <ion-select [(ngModel)]="pageTheme">
+        <ion-select-option value="dark">Oscuro</ion-select-option>
+        <ion-select-option value="light">Luz</ion-select-option>
+        <ion-select-option value="terminal">Terminal</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <ion-button (click)="updateProfile()">Guardar Cambios</ion-button>
+  <br>
+  <ion-button (click)="navigateToGroups()">Volver a Grupos</ion-button>
+
+</ion-content>

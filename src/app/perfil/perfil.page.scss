@@ -1,0 +1,49 @@
+:host {
+    ion-content {
+        --background: var(--ion-background-color);
+        color: var(--ion-text-color);
+    }
+
+    ion-header {
+        ion-toolbar {
+            --background: var(--ion-background-color);
+            --color: var(--ion-text-color);
+        }
+    }
+
+    ion-list {
+        ion-item {
+            --background: var(--ion-item-background-color);
+            --color: var(--ion-text-color);
+
+            ion-label {
+                --color: var(--ion-text-color);
+                ion-select{
+                    --color: var(--ion-text-color);
+                    ion-select-option{
+                        --color: var(--ion-text-color) !important;
+                    }
+                }
+            }
+
+            ion-input {
+                --color: var(--ion-input-color);
+            }
+        }
+    }
+    
+
+    ion-button {
+        --background: var(--ion-button-background);
+        --color: var(--ion-button-color);
+        --border-color: var(--ion-button-border-color);
+
+        // Estilo específico para el botón "Volver a Grupos"
+        &:last-child {
+            --background: transparent; 
+            --color: var(--ion-text-color); 
+            --border-color: transparent;
+            margin-top: 10px;
+        }
+    }
+}
