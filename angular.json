@@ -31,7 +31,8 @@
                 "output": "./svg"
               }
             ],
-            "styles": ["src/theme/variables.scss", "src/global.scss"],
+            "styles": ["src/theme/variables.scss", "src/global.scss",
+            "node_modules/bootstrap/dist/css/bootstrap.min.css","src/app/login/login.page.scss"],
             "scripts": []
           },
           "configurations": {
@@ -80,7 +81,6 @@
               "browserTarget": "app:build:development"
             },
             "ci": {
-              "progress": false
             }
           },
           "defaultConfiguration": "development"
