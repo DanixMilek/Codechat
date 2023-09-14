@@ -1,21 +1,44 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Login</ion-title>
+    <ion-title>Log in</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <ion-list>
-    <ion-item>
-      <ion-label>Email</ion-label>
-      <ion-input type="email" [(ngModel)]="email"></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label>Contraseña</ion-label>
-      <ion-input type="password" [(ngModel)]="password"></ion-input>
-    </ion-item>
-  </ion-list>
 
-  <ion-button (click)="redirectToRegister()" class="btn btn-dark btn-login">Registrarse</ion-button>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title color="naranja" class="title" id="c" >C</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="o" >O</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="d" >D</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="e" >E</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="c2" >C</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="h" >H</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="a" >A</ion-card-title>
+      <ion-card-title color="naranja" class="title" id="t" >T</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="c" #SC>C</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="o" #SO>O</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="d" #SD>D</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="e" #SE>E</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="c2" #SC2>C</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="h" #SH>H</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="a" #SA>A</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="t" #ST>T</ion-card-title>
+      <ion-card-title color="negro-tenue" id="iconTitle" #iconTitle>I ♥🖥</ion-card-title>
+      <ion-item color="negro-tenue">
+        <ion-label color="naranja" position="floating">Email</ion-label>
+        <ion-input type="email" [(ngModel)]="email" labelPlacement="floating"></ion-input>
+      </ion-item>
+      <ion-item color="negro-tenue">
+        <ion-label color="naranja" position="floating">Contraseña</ion-label>
+        <ion-input type="password" [(ngModel)]="password" labelPlacement="floating"></ion-input>
+      </ion-item>
+    </ion-card-header>
+
+  </ion-card>
   <ion-button (click)="login()" class="btn btn-dark btn-login">Iniciar sesión</ion-button>
+
 </ion-content>
+<ion-buttons class="registerBar" slot="start">
+  <ion-button class="register" (click)="redirectToRegister()">Registrarse</ion-button>
+</ion-buttons>
