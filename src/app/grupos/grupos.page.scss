@@ -1,3 +1,59 @@
+$naranja: #d95e1c;
+
+:root {
+	--ion-color-naranja: #d95e1c;
+	--ion-color-naranja-rgb: 217,94,28;
+	--ion-color-naranja-contrast: #ffffff;
+	--ion-color-naranja-contrast-rgb: 255,255,255;
+	--ion-color-naranja-shade: #bf5319;
+	--ion-color-naranja-tint: #dd6e33;
+}
+
+.ion-color-naranja {
+	--ion-color-base: var(--ion-color-naranja);
+	--ion-color-base-rgb: var(--ion-color-naranja-rgb);
+	--ion-color-contrast: var(--ion-color-naranja-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-naranja-contrast-rgb);
+	--ion-color-shade: var(--ion-color-naranja-shade);
+	--ion-color-tint: var(--ion-color-naranja-tint);
+}
+
+:root {
+	--ion-color-negro-tenue: #383838;
+	--ion-color-negro-tenue-rgb: 56,56,56;
+	--ion-color-negro-tenue-contrast: #ffffff;
+	--ion-color-negro-tenue-contrast-rgb: 255,255,255;
+	--ion-color-negro-tenue-shade: #313131;
+	--ion-color-negro-tenue-tint: #4c4c4c;
+}
+
+.ion-color-negro-tenue {
+	--ion-color-base: var(--ion-color-negro-tenue);
+	--ion-color-base-rgb: var(--ion-color-negro-tenue-rgb);
+	--ion-color-contrast: var(--ion-color-negro-tenue-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-negro-tenue-contrast-rgb);
+	--ion-color-shade: var(--ion-color-negro-tenue-shade);
+	--ion-color-tint: var(--ion-color-negro-tenue-tint);
+}
+
+:root {
+	--ion-color-blanco: #ffffff;
+	--ion-color-blanco-rgb: 255,255,255;
+	--ion-color-blanco-contrast: #000000;
+	--ion-color-blanco-contrast-rgb: 0,0,0;
+	--ion-color-blanco-shade: #e0e0e0;
+	--ion-color-blanco-tint: #ffffff;
+}
+
+.ion-color-blanco {
+	--ion-color-base: var(--ion-color-blanco);
+	--ion-color-base-rgb: var(--ion-color-blanco-rgb);
+	--ion-color-contrast: var(--ion-color-blanco-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-blanco-contrast-rgb);
+	--ion-color-shade: var(--ion-color-blanco-shade);
+	--ion-color-tint: var(--ion-color-blanco-tint);
+}
+
 :host {
     
     ion-header {
@@ -57,3 +113,14 @@
         }
     }
 }
+
+.grupo{
+    margin: 0px -130px;
+    background-color: blue;
+    border: 1px solid $naranja;
+}
+
+.GroupBtn{
+    margin: 0% 34%;
+}
+

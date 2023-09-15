@@ -76,8 +76,9 @@ ion-button {
 
 ion-item{
     position: relative;
-    top: -2px;
-}
+    top: -6px;  
+    border-bottom: 9px;
+}    
 
 ion-card-header{
     height: 250px;
@@ -87,4 +88,9 @@ ion-label{
     font-size: 20px !important ;
     font-weight: 700;
     color: $naranja;
+}
+
+#Btnvolver{
+    position: relative;
+    top: 10%;
 }

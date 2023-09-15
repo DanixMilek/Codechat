@@ -9,6 +9,8 @@ import { AnimationController } from '@ionic/angular';
   styleUrls: ['./login.page.scss'],
 })
 export class LoginPage implements AfterViewInit{
+  isAlertOpen = false;
+  public alertButtons = ['Confirmar'];
 
   @ViewChild("SC", { read: ElementRef, static: true })
   SC!: ElementRef;
@@ -28,6 +30,8 @@ export class LoginPage implements AfterViewInit{
   ST!: ElementRef;
   @ViewChild("iconTitle", { read: ElementRef, static: true })
   iconTitle!: ElementRef;
+  @ViewChild("stick", { read: ElementRef, static: true })
+  stick!: ElementRef;
 
   email: string = '';
   password: string = '';
@@ -157,6 +161,17 @@ export class LoginPage implements AfterViewInit{
     .easing('step-start')
     .fromTo('color', "#383838" ,"#ffffff");
 
+    const animCursor = this.animationCtrl.create()
+    .addElement(this.stick.nativeElement)
+    .easing('linear')
+    .duration(900)
+    .iterations(Infinity)
+    .keyframes([
+      {offset: 0, color: '#1e1e1e'},
+      {offset: 0.5, color: '#ffffff'},
+      {offset: 1, color: '#1e1e1e'}
+    ]);
+
     await animCin.play();
     await animOin.play();
     await animDin.play();
@@ -175,7 +190,12 @@ export class LoginPage implements AfterViewInit{
     await animTout.play();
     await codechat.play();
     await iconTitle.play();
+    animCursor.play();
 
+  }
+
+  setOpen(isOpen:boolean){
+    this.isAlertOpen = isOpen;
   }
 
   login() {
@@ -186,8 +206,9 @@ export class LoginPage implements AfterViewInit{
       })
       .catch((error: any) => {
           // Maneja el error (mostrar un mensaje, por ejemplo)
-          console.error('Error en inicio de sesión:', error);
-          alert('Error en inicio de sesión: ' + error.message);
+          // console.error('Error en inicio de sesión:', error);
+          // alert('Error en inicio de sesión: ' + error.message);
+          this.setOpen(true);
       });
   }
 

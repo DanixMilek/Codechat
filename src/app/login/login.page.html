@@ -24,7 +24,8 @@
       <ion-card-title color="negro-tenue" class="shadowtitle" id="h" #SH>H</ion-card-title>
       <ion-card-title color="negro-tenue" class="shadowtitle" id="a" #SA>A</ion-card-title>
       <ion-card-title color="negro-tenue" class="shadowtitle" id="t" #ST>T</ion-card-title>
-      <ion-card-title color="negro-tenue" id="iconTitle" #iconTitle>I ♥🖥</ion-card-title>
+      <ion-card-title color="negro-tenue" class="shadowtitle" id="stick" #stick>|</ion-card-title>
+      <ion-card-title color="negro-tenue" id="iconTitle" #iconTitle>I <ion-icon name="heart-outline" id="i-heart"></ion-icon><ion-icon name="code-slash-outline" id="i-code"></ion-icon></ion-card-title>
       <ion-item color="negro-tenue">
         <ion-label color="naranja" position="floating">Email</ion-label>
         <ion-input type="email" [(ngModel)]="email" labelPlacement="floating"></ion-input>
@@ -37,7 +38,13 @@
 
   </ion-card>
   <ion-button (click)="login()" class="btn btn-dark btn-login">Iniciar sesión</ion-button>
-
+  <ion-alert
+  [isOpen]="isAlertOpen"
+  header="Cuenta Inválida"
+  message="Intentalo otra vez ¯\_(ツ)_/¯"
+  [buttons]="alertButtons"
+  (didDismiss)="setOpen(false)"
+  ></ion-alert>
 </ion-content>
 <ion-buttons class="registerBar" slot="start">
   <ion-button class="register" (click)="redirectToRegister()">Registrarse</ion-button>
