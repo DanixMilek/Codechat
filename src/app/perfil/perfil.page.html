@@ -6,33 +6,45 @@
 
 <ion-content>
   <ion-list>
-    <ion-item>
-      <ion-label>Nombre de usuario</ion-label>
-      <ion-input [(ngModel)]="username"></ion-input>
+    <ion-item style="margin: 0;">
+      <ion-row>
+        <ion-col style="margin: 20px 0;" >
+          <ion-label>Nombre de usuario</ion-label>
+        </ion-col>
+        <ion-col style="margin: -40px 0 20px 0;" size="9">
+          <ion-input [(ngModel)]="username"></ion-input>
+        </ion-col>
+      </ion-row>
     </ion-item>
     
-    <ion-item>
-      <ion-label>Color de Mensaje</ion-label>
-      <ion-input [(ngModel)]="chatColor" type="color"></ion-input>
+    <ion-item style="margin: 0;">
+      <ion-row>
+        <ion-col style="margin: 20px 0;" size="12">
+          <ion-label>Color de Mensaje</ion-label>
+          <ion-input id="ColorMessage" [(ngModel)]="chatColor" type="color"></ion-input>
+        </ion-col>
+      </ion-row>
     </ion-item>
-  
-    
-  
-  
-    
 
-    <ion-item>
-      <ion-label>Estilo de la página</ion-label>
-      <ion-select [(ngModel)]="pageTheme">
-        <ion-select-option value="dark">Oscuro</ion-select-option>
-        <ion-select-option value="light">Luz</ion-select-option>
-        <ion-select-option value="terminal">Terminal</ion-select-option>
-      </ion-select>
+    <ion-item style="margin: 0;">
+      <ion-row>
+        <ion-col style="margin: 0 0 -20px 0;">
+          <ion-label>Estilo de la página</ion-label>
+        </ion-col>
+        <ion-col style="margin: 5px 0 -5px 0;">
+          <ion-select [(ngModel)]="pageTheme">
+            <ion-select-option value="dark">Oscuro</ion-select-option>
+            <ion-select-option value="light">Luz</ion-select-option>
+            <ion-select-option value="terminal">Terminal</ion-select-option>
+          </ion-select>
+        </ion-col>
+      </ion-row>
     </ion-item>
   </ion-list>
 
-  <ion-button (click)="updateProfile()">Guardar Cambios</ion-button>
-  <br>
-  <ion-button (click)="navigateToGroups()">Volver a Grupos</ion-button>
+  <ion-buttons id="OptionsBtn">
+    <ion-button (click)="updateProfile()">Guardar Cambios</ion-button>
+    <ion-button (click)="navigateToGroups()">Volver a Grupos</ion-button>
+  </ion-buttons>
 
 </ion-content>

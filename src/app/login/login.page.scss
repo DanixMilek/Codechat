@@ -11,6 +11,20 @@ $naranja : #ff7024;
 	--ion-color-naranja-contrast-rgb: 255,255,255;
 	--ion-color-naranja-shade: #bf5319;
 	--ion-color-naranja-tint: #dd6e33;
+    
+	--ion-color-negro-tenue: #383838;
+	--ion-color-negro-tenue-rgb: 56,56,56;
+	--ion-color-negro-tenue-contrast: #ffffff;
+	--ion-color-negro-tenue-contrast-rgb: 255,255,255;
+	--ion-color-negro-tenue-shade: #313131;
+	--ion-color-negro-tenue-tint: #4c4c4c;
+
+	--ion-color-blanco: #ffffff;
+	--ion-color-blanco-rgb: 255,255,255;
+	--ion-color-blanco-contrast: #000000;
+	--ion-color-blanco-contrast-rgb: 0,0,0;
+	--ion-color-blanco-shade: #e0e0e0;
+	--ion-color-blanco-tint: #ffffff;
 }
 
 .ion-color-naranja {
@@ -22,15 +36,6 @@ $naranja : #ff7024;
 	--ion-color-tint: var(--ion-color-naranja-tint);
 }
 
-:root {
-	--ion-color-negro-tenue: #383838;
-	--ion-color-negro-tenue-rgb: 56,56,56;
-	--ion-color-negro-tenue-contrast: #ffffff;
-	--ion-color-negro-tenue-contrast-rgb: 255,255,255;
-	--ion-color-negro-tenue-shade: #313131;
-	--ion-color-negro-tenue-tint: #4c4c4c;
-}
-
 .ion-color-negro-tenue {
 	--ion-color-base: var(--ion-color-negro-tenue);
 	--ion-color-base-rgb: var(--ion-color-negro-tenue-rgb);
@@ -40,14 +45,6 @@ $naranja : #ff7024;
 	--ion-color-tint: var(--ion-color-negro-tenue-tint);
 }
 
-:root {
-	--ion-color-blanco: #ffffff;
-	--ion-color-blanco-rgb: 255,255,255;
-	--ion-color-blanco-contrast: #000000;
-	--ion-color-blanco-contrast-rgb: 0,0,0;
-	--ion-color-blanco-shade: #e0e0e0;
-	--ion-color-blanco-tint: #ffffff;
-}
 
 .ion-color-blanco {
 	--ion-color-base: var(--ion-color-blanco);
@@ -101,9 +98,6 @@ ion-list {
     }
 }
 
-ion-item{
-    border: 6px solid #1e1e1e;
-}
 
 /* Botones */
 ion-button {
@@ -119,8 +113,13 @@ ion-button {
     border: 5px solid $naranja;
     margin: 10px 22.5%;
     top: -23px;
+    position: relative;
+    bottom: 40px;
 }
 
+ion-card-header{
+    height: 560px !important;
+}
 
 ion-card-title{
     font-size: 70px;
@@ -130,15 +129,15 @@ ion-card-title{
 
 .title{
     position: absolute;
-    margin: 3px;
-    padding-top: 10.5%;
+    margin: 0px 0px;
+    padding: 4.5% 0% 0% 0%;
     left: 5px;    
 }
 
 .shadowtitle{
     position: absolute;
-    margin: 3px;
-    padding-top: 10%;
+    margin: 0px 0px;
+    padding: 4% 0% 0% 0%;
     left: 13px;
 }
 
@@ -189,6 +188,12 @@ ion-card-title{
     margin: 10px;
 }
 
+.inputSession{
+    margin: 1% 0 0 0;
+    position: relative;
+    top: 360px;
+}
+
 #i-heart, #i-code{
     position: relative;
     top: 10px;
@@ -200,17 +205,9 @@ ion-title{
 }
 
 ion-item{
+    border: 6px solid #1e1e1e;
     position: relative;
     top: 310px;
-}
-
-ion-card-header{
-    height: 500px;
-}
-
-.btn-login{
-    position: relative;
-    bottom: 40px;
 }
 
 .register{
@@ -225,3 +222,51 @@ ion-card-header{
     border: 2px solid #ffffff;
 }
 
+@media screen and (min-width: 600px) {
+    #c{
+        font-size: 120px;
+        margin: -5% 0% 0% 16%;
+    }
+    
+    #o{
+        font-size: 100px;
+        margin: -3% 0% 0% 28%;
+    }
+    #d{
+        font-size: 100px;
+        margin: -3% 0% 0% 39%;
+    }
+    #e{
+        font-size: 100px;
+        margin: 3% 0% 0% 48%;
+        rotate: 190deg;
+    }
+    #c2{
+        font-size: 120px;
+        margin: 10% 0% 0% 33%;
+    }
+    #h{
+        font-size: 100px;
+        margin: 12% 0% 0% 46%;
+    }
+    #a{
+        font-size: 100px;
+        margin: 12% 0% 0% 57%;
+    }
+    #t{
+        font-size: 100px;
+        margin: 12% 0% 0% 66%;
+    }
+    #stick{
+        font-size: 100px;
+        margin: 10% 0% 0% 74%;
+        color: #1e1e1e;
+    }
+    #iconTitle{
+        font-size: 70px;
+        position: absolute ;
+        top: 47%;
+        left: 35%;
+        margin: 20px;
+    }
+  }

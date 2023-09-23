@@ -22,8 +22,8 @@
         <ion-input [(ngModel)]="password" type="password" placeholder="Ingresa tu contraseña"></ion-input>
       </ion-item>
     </ion-card-header>
-    <ion-button expand="block" (click)="register()">Crear Cuenta</ion-button>
+    <ion-button expand="full" (click)="register()">Crear Cuenta</ion-button>
+    <ion-button id="Btnvolver" expand="full" fill="clear" routerLink="/login">Ya tengo una cuenta</ion-button>    
   </ion-card>
   
-  <ion-button id="Btnvolver" expand="full" fill="clear" routerLink="/login">Ya tengo una cuenta</ion-button>  
 </ion-content>
