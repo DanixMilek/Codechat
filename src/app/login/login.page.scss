@@ -1,3 +1,59 @@
+$violeta: rgba(140,82,254,255);
+$violetaClaro: rgba(198, 169, 255, 1);
+$violetaDeg: linear-gradient(0deg, rgb(140,82,254), rgb(198, 169, 255));
+$border-color: $violetaDeg;
+$naranja : #ff7024;
+
+:root {
+	--ion-color-naranja: #d95e1c;
+	--ion-color-naranja-rgb: 217,94,28;
+	--ion-color-naranja-contrast: #ffffff;
+	--ion-color-naranja-contrast-rgb: 255,255,255;
+	--ion-color-naranja-shade: #bf5319;
+	--ion-color-naranja-tint: #dd6e33;
+    
+	--ion-color-negro-tenue: #383838;
+	--ion-color-negro-tenue-rgb: 56,56,56;
+	--ion-color-negro-tenue-contrast: #ffffff;
+	--ion-color-negro-tenue-contrast-rgb: 255,255,255;
+	--ion-color-negro-tenue-shade: #313131;
+	--ion-color-negro-tenue-tint: #4c4c4c;
+
+	--ion-color-blanco: #ffffff;
+	--ion-color-blanco-rgb: 255,255,255;
+	--ion-color-blanco-contrast: #000000;
+	--ion-color-blanco-contrast-rgb: 0,0,0;
+	--ion-color-blanco-shade: #e0e0e0;
+	--ion-color-blanco-tint: #ffffff;
+}
+
+.ion-color-naranja {
+	--ion-color-base: var(--ion-color-naranja);
+	--ion-color-base-rgb: var(--ion-color-naranja-rgb);
+	--ion-color-contrast: var(--ion-color-naranja-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-naranja-contrast-rgb);
+	--ion-color-shade: var(--ion-color-naranja-shade);
+	--ion-color-tint: var(--ion-color-naranja-tint);
+}
+
+.ion-color-negro-tenue {
+	--ion-color-base: var(--ion-color-negro-tenue);
+	--ion-color-base-rgb: var(--ion-color-negro-tenue-rgb);
+	--ion-color-contrast: var(--ion-color-negro-tenue-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-negro-tenue-contrast-rgb);
+	--ion-color-shade: var(--ion-color-negro-tenue-shade);
+	--ion-color-tint: var(--ion-color-negro-tenue-tint);
+}
+
+
+.ion-color-blanco {
+	--ion-color-base: var(--ion-color-blanco);
+	--ion-color-base-rgb: var(--ion-color-blanco-rgb);
+	--ion-color-contrast: var(--ion-color-blanco-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-blanco-contrast-rgb);
+	--ion-color-shade: var(--ion-color-blanco-shade);
+	--ion-color-tint: var(--ion-color-blanco-tint);
+}
 /* Estilo general de la página */
 ion-content {
     --background: var(--ion-background-color);
@@ -33,6 +89,7 @@ ion-list {
         }
 
         ion-input {
+            top: 40%;
             --background: var(--ion-input-background);
             --color: var(--ion-text-color);
             --placeholder-color: var(--ion-placeholder-color);
@@ -41,10 +98,175 @@ ion-list {
     }
 }
 
+
 /* Botones */
 ion-button {
     --background: transparent; 
     --color: var(--ion-text-color);
     --border-color: var(--ion-border-color);
-    margin: 10px 30%;
+    margin: 10px 33%;
+    font-weight: 700;
 }
+
+.btn-login {
+    border-radius: 10px;
+    border: 5px solid $naranja;
+    margin: 10px 22.5%;
+    top: -23px;
+    position: relative;
+    bottom: 40px;
+}
+
+ion-card-header{
+    height: 560px !important;
+}
+
+ion-card-title{
+    font-size: 70px;
+    position: absolute;
+    left: 8%;
+}
+
+.title{
+    position: absolute;
+    margin: 0px 0px;
+    padding: 4.5% 0% 0% 0%;
+    left: 5px;    
+}
+
+.shadowtitle{
+    position: absolute;
+    margin: 0px 0px;
+    padding: 4% 0% 0% 0%;
+    left: 13px;
+}
+
+#c{
+    font-size: 80px;
+    margin-top: -2%;
+}
+
+#o{
+    margin-left: 20%;
+}
+#d{
+    margin-left: 36%;
+}
+#e{
+    margin-left: 52%;
+    margin-top: 8%;
+    rotate: 190deg;
+}
+#c2{
+    font-size: 80px;
+    margin-left: 27%;
+    margin-top: 23%;
+}
+#h{
+    margin-left: 49%;
+    margin-top: 26%;
+}
+#a{
+    margin-left: 65%;
+    margin-top: 26%;
+}
+#t{
+    margin-left: 77%;
+    margin-top: 26%;
+}
+#stick{
+    margin-left: 90%;
+    margin-top: 23%;
+    color: #1e1e1e;
+}
+
+#iconTitle{
+    font-size: 70px;
+    position: absolute ;
+    top: 47%;
+    left: 20%;
+    margin: 10px;
+}
+
+.inputSession{
+    margin: 1% 0 0 0;
+    position: relative;
+    top: 360px;
+}
+
+#i-heart, #i-code{
+    position: relative;
+    top: 10px;
+    left: -13px;
+}
+
+ion-title{
+    font-size: 40px;
+}
+
+ion-item{
+    border: 6px solid #1e1e1e;
+    position: relative;
+    top: 310px;
+}
+
+.register{
+    font-weight: 800;
+    color: #ffffff;
+    position: relative;
+    right: 25%;
+}
+
+.registerBar{
+    background-color: $naranja;
+    border: 2px solid #ffffff;
+}
+
+@media screen and (min-width: 600px) {
+    #c{
+        font-size: 120px;
+        margin: -5% 0% 0% 16%;
+    }
+    
+    #o{
+        font-size: 100px;
+        margin: -3% 0% 0% 28%;
+    }
+    #d{
+        font-size: 100px;
+        margin: -3% 0% 0% 39%;
+    }
+    #e{
+        font-size: 100px;
+        margin: 3% 0% 0% 48%;
+        rotate: 190deg;
+    }
+    #c2{
+        font-size: 120px;
+        margin: 10% 0% 0% 33%;
+    }
+    #h{
+        font-size: 100px;
+        margin: 12% 0% 0% 46%;
+    }
+    #a{
+        font-size: 100px;
+        margin: 12% 0% 0% 57%;
+    }
+    #t{
+        font-size: 100px;
+        margin: 12% 0% 0% 66%;
+    }
+    #stick{
+        font-size: 100px;
+        margin: 10% 0% 0% 74%;
+        color: #1e1e1e;
+    }
+    #iconTitle{
+        font-size: 70px;
+        position: absolute ;
+        top: 47%;
+        left: 35%;
+        margin: 20px;
+    }
+  }

@@ -1,3 +1,22 @@
+$naranja : #ff7024;
+:root {
+	--ion-color-naranja: #d95e1c;
+	--ion-color-naranja-rgb: 217,94,28;
+	--ion-color-naranja-contrast: #ffffff;
+	--ion-color-naranja-contrast-rgb: 255,255,255;
+	--ion-color-naranja-shade: #bf5319;
+	--ion-color-naranja-tint: #dd6e33;
+}
+
+.ion-color-naranja {
+	--ion-color-base: var(--ion-color-naranja);
+	--ion-color-base-rgb: var(--ion-color-naranja-rgb);
+	--ion-color-contrast: var(--ion-color-naranja-contrast);
+	--ion-color-contrast-rgb: var(--ion-color-naranja-contrast-rgb);
+	--ion-color-shade: var(--ion-color-naranja-shade);
+	--ion-color-tint: var(--ion-color-naranja-tint);
+}
+
 /* Estilo general de la página */
 ion-content {
     --background: var(--ion-background-color);
@@ -38,18 +57,43 @@ ion-list {
             --placeholder-color: var(--ion-placeholder-color);
             --border-color: var(--ion-border-color);
         }
+
     }
 }
 
 /* Botones */
 ion-button {
-    --background: transparent; 
+    padding: 1% 0%;
+    border: 2px solid $naranja;
     --color: var(--ion-text-color);
     --border-color: var(--ion-border-color);
-    margin: 10px 30%;
+    margin: 4% 3%;
     
     &:first-child {
         --background: var(--ion-color-contrast);
         --color: var(--ion-background-color);
     }
+}
+
+ion-item{
+    position: relative;
+    top: -6px;  
+    border-bottom: 1px;
+    margin: .4% 0;
+}
+
+ion-card-header{
+    height: 280px !important;
+}
+
+ion-label{
+    font-size: 20px !important ;
+    font-weight: 700;
+    color: $naranja;
+}
+
+
+#Btnvolver{
+    position: relative;
+    top: 10%;
 }

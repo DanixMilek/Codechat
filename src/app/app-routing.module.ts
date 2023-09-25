@@ -5,7 +5,7 @@ import { PerfilPageModule } from './perfil/perfil.module';
 const routes: Routes = [
   {
     path: '',  // Ruta vacía
-    redirectTo: 'login',  // Redirige a la página de login
+    redirectTo: 'splashscreen',  // Redirige a la página de splash
     pathMatch: 'full'  // Esto asegura que solo redirija cuando la ruta es una cadena vacía completa
   },
   {
@@ -29,6 +29,10 @@ const routes: Routes = [
   {
     path: 'perfil',
     loadChildren: () => import('./perfil/perfil.module').then( m => m.PerfilPageModule),
+  },
+  {
+    path: 'splashscreen',
+    loadChildren: () => import('./splashscreen/splashscreen.module').then( m => m.SplashscreenPageModule)
   }
 ];
 
