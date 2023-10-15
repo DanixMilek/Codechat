@@ -5,7 +5,7 @@ import { PerfilPageModule } from './perfil/perfil.module';
 const routes: Routes = [
   {
     path: '',  // Ruta vacía
-    redirectTo: 'splashscreen',  // Redirige a la página de splash
+    redirectTo: 'login',  // Redirige a la página de login
     pathMatch: 'full'  // Esto asegura que solo redirija cuando la ruta es una cadena vacía completa
   },
   {
@@ -31,9 +31,9 @@ const routes: Routes = [
     loadChildren: () => import('./perfil/perfil.module').then( m => m.PerfilPageModule),
   },
   {
-    path: 'splashscreen',
-    loadChildren: () => import('./splashscreen/splashscreen.module').then( m => m.SplashscreenPageModule)
-  }
+    path: 'editor/:documentId',  // Añade el segmento :documentId
+    loadChildren: () => import('./editor/editor.module').then(m => m.EditorPageModule)
+  }  
 ];
 
 @NgModule({

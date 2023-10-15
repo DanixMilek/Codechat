@@ -1,0 +1,17 @@
+.saved {
+    color: green;
+  }
+  
+  .unsaved {
+    color: red;
+  }
+
+  ion-title {
+    flex: 1 1 auto; // Esto permite que el título crezca para ocupar el espacio disponible.
+  }
+  
+  .saved,
+  .unsaved {
+    margin-left: 10px; // Separación del saveStatus del título.
+  }
+  

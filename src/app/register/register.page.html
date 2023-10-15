@@ -1,29 +1,29 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Registro</ion-title>      
+    <ion-title>Registro</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-header>    
-      <ion-item color="negro-tenue">
-        <ion-label color="naranja" position="stacked">Nombre de Usuario</ion-label>
-        <ion-input [(ngModel)]="username" type="text" placeholder="Ingresa tu nombre de usuario"></ion-input>
-      </ion-item>
-      
-      <ion-item color="negro-tenue">
-        <ion-label color="naranja"  position="stacked">Correo Electrónico</ion-label>
-        <ion-input [(ngModel)]="email" type="email" placeholder="Ingresa tu email"></ion-input>
-      </ion-item>
-      
-      <ion-item color="negro-tenue">
-        <ion-label color="naranja"  position="stacked">Contraseña</ion-label>
-        <ion-input [(ngModel)]="password" type="password" placeholder="Ingresa tu contraseña"></ion-input>
-      </ion-item>
-    </ion-card-header>
-    <ion-button expand="full" (click)="register()">Crear Cuenta</ion-button>
-    <ion-button id="Btnvolver" expand="full" fill="clear" routerLink="/login">Ya tengo una cuenta</ion-button>    
-  </ion-card>
-  
+  <ion-list>
+    
+    <ion-item>
+      <ion-label position="stacked">Nombre de Usuario</ion-label>
+      <ion-input [(ngModel)]="username" type="text" placeholder="Ingresa tu nombre de usuario"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label position="stacked">Correo Electrónico</ion-label>
+      <ion-input [(ngModel)]="email" type="email" placeholder="Ingresa tu email"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input [(ngModel)]="password" type="password" placeholder="Ingresa tu contraseña"></ion-input>
+    </ion-item>
+    
+  </ion-list>
+
+  <ion-button expand="block" (click)="register()">Crear Cuenta</ion-button>
+  <ion-button expand="block" fill="clear" routerLink="/login">Ya tengo una cuenta</ion-button>
 </ion-content>

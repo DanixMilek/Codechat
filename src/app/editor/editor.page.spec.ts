@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SplashscreenPage } from './splashscreen.page';
+import { EditorPage } from './editor.page';
 
-describe('SplashscreenPage', () => {
-  let component: SplashscreenPage;
-  let fixture: ComponentFixture<SplashscreenPage>;
+describe('EditorPage', () => {
+  let component: EditorPage;
+  let fixture: ComponentFixture<EditorPage>;
 
   beforeEach(async(() => {
-    fixture = TestBed.createComponent(SplashscreenPage);
+    fixture = TestBed.createComponent(EditorPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

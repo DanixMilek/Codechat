@@ -1,18 +1,18 @@
 @import "~highlight.js/styles/default.css";
-$naranja : #ff7024;
+
 
 // Estilos generales
-// .title-content {
-//   display: flex;
-//   align-items: left;
-//   justify-content: left;
-//   margin-right: 50px;
-//   flex-wrap: wrap;
-// }
+.title-content {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  margin-right: 50px;
+  flex-wrap: wrap;
+}
 
-// .codigo-grupo {
-//   margin-left: 5px;
-// }
+.codigo-grupo {
+  margin-left: 5px;
+}
 
 @media (max-width: 300px) {
   .title-grupo {
@@ -64,8 +64,6 @@ ion-list {
     --border-width: 0;
     --padding-start: 5%;
     --padding-end: 5%;
-    position: relative;
-    top: 50%;
   }
 }
 
@@ -76,20 +74,16 @@ ion-list {
 }
 
 .message-content {
-  border: 2.5px solid #ff71244b;
-  background-color: #000000;
-  padding: 10px;
-  border-radius: 5px;
   display: flex;
-  flex-flow: column wrap;
-  width: 130%; // Asegúrate de que este contenedor ocupe todo el ancho disponible
-  margin: 10% 0% 0% 0%;
+  width: 100%; // Asegúrate de que este contenedor ocupe todo el ancho disponible
+  margin-top: 5px;
+  margin-bottom: 5px;
   
   .message-username {
     margin-right: 5px;
     flex: 0 0 auto; // No permitas que el nombre del usuario crezca o se contraiga
     align-self: flex-start;
-    font-size: 100%;
+    
   }
 
   .message-details-container {
@@ -98,9 +92,9 @@ ion-list {
     flex: 1 1 auto; // Permitir que este contenedor crezca y ocupe el espacio restante
     
     .message-text {
+      padding-left: 5px;
       margin-bottom: 5px;
       word-break: break-word; // Esto permitirá que las palabras largas se rompan si es necesario
-    
     }
 
     pre {
@@ -182,78 +176,4 @@ ion-footer {
       --border-color: var(--ion-button-border-color);
     }
   }
-}
-
-/* En tu archivo CSS */
-
-/* Estilos para el encabezado */
-.title-content {
-  display: flex;
-  align-items: center;
-}
-
-.title-grupo {
-  font-size: 1.2rem;
-  font-weight: bold;
-  overflow: auto;
-  white-space: nowrap;
-  width: 200px;
-}
-
-.codigo-grupo {
-  font-size: 0.8rem;
-  color: #888;
-}
-
-/* Estilos para los mensajes */
-.message-container {
-  // max-width: 80%; /* Limitar el ancho máximo de los mensajes */
-  padding: 0;
-  margin: 0px auto; /* Centrar los mensajes */
-}
-
-
-.message-username {
-  font-weight: bold;
-}
-
-/* Estilos adicionales según sea necesario */
-
-/* Ajustes para pantallas pequeñas */
-@media screen and (max-width: 768px) {
-  .title-content {
-    font-size: 1rem;
-  }
-
-  .message-content {
-    max-width: 100%;
-  }
-}
-
-ion-col{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-
-  border: 1.5px solid #ff71244b;
-  color: #fff;
-  background-color: #000000;
-}
-
-.GroupSend ion-col{
-  height: 60px;
-}
-
-.GroupSend ion-col ion-textarea{
-  margin: 7% 0% 6% 0%;
-  height: 1px;
-}
-
-#UploadFile{
-  font-size: 13px;
-}
-
-.progress-buffer-bar{
-  width: 10% !important;
 }

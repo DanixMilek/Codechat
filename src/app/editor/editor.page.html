@@ -1,0 +1,21 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title slot="start">editor</ion-title>
+    <!-- Zona para mostrar los nombres de usuarios activos -->
+    <div [ngClass]="isSaved ? 'saved' : 'unsaved'">
+      {{ saveStatus }}
+    </div>
+    
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBackToChat()">Volver al chat</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div id="editor" style="height: 400px;"></div>
+
+</ion-content>

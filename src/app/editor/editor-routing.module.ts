@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { SplashscreenPage } from './splashscreen.page';
+import { EditorPage } from './editor.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: SplashscreenPage
+    component: EditorPage
   }
 ];
 
@@ -14,4 +14,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class SplashscreenPageRoutingModule {}
+export class EditorPageRoutingModule {}

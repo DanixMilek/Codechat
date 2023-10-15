@@ -17,12 +17,19 @@
 <ion-content>
   <ion-list>
     <ion-item *ngFor="let message of messages" class="message-container">
-      <ion-row class="message-content" [ngStyle]="{'color': message.color || '#FFFFFF'}">
-        <ion-col class="message-username">
+
+      <div class="message-content" [ngStyle]="{'color': message.color || '#FFFFFF'}">
+        <div class="message-username" >
             {{ message.username }}:
-        </ion-col>
+        </div>
         
-        <ion-col class="message-details-container">
+        <div class="message-details-container">
+          <ng-container *ngIf="message.type == 'editor-link'; else normalMessage">
+            Abrir en editor: <!-- Texto estático para depuración -->
+            <ion-button (click)="openEditor(message.documentId)">Abrir editor</ion-button>
+          </ng-container>
+          
+          <ng-template #normalMessage>
           <ng-container *ngFor="let fragment of extractFragments(message.text)">
             <span class="message-text" *ngIf="fragment.type === 'text'">
               {{ fragment.content }}
@@ -47,8 +54,10 @@
               Tu navegador no soporta el elemento de video.
             </video>
           </ng-container>
-        </ion-col>
-      </ion-row>      
+          </ng-template>
+
+        </div>
+      </div>      
     </ion-item>
   </ion-list>
   <div #scrollMe></div>
@@ -56,24 +65,20 @@
 
   <ion-footer>
     <ion-toolbar>
-      <ion-row class="GroupSend">
+      <ion-row>
         <ion-col size="2">
-          <ion-button expand="full" (mousedown)="startRecording()" (mouseup)="stopRecording()"><ion-icon style="color:aliceblue; font-size: 30px;" name="mic-outline"></ion-icon></ion-button>
+          <ion-button expand="full" (mousedown)="startRecording()" (mouseup)="stopRecording()">grabar</ion-button>
         </ion-col>
-        <ion-col size="7">
+        <ion-col size="8">
           <ion-textarea [(ngModel)]="newMessage" placeholder="Escribir mensaje..." (keyup.enter)="sendMessage()"></ion-textarea>
           <br>
-          <br>
-          <br>
-        </ion-col>
-        <ion-col>
-          <ion-button expand="full" (click)="sendMessage()" [disabled]="uploadingFile"><ion-icon style="color:aliceblue; font-size: 20px;" name="send-sharp"></ion-icon></ion-button>
-        </ion-col>
-      </ion-row>
-      <ion-row>
-        <ion-col id="UploadFile">
           <ion-progress-bar *ngIf="uploadingFile" [value]="uploadProgress"></ion-progress-bar>
           <input type="file" (change)="onFileSelected($event)" accept="audio/*, video/*">
+          <br>
+          <br>
+        </ion-col>
+        <ion-col size="2">
+          <ion-button expand="full" (click)="sendMessage()" [disabled]="uploadingFile">Enviar</ion-button>
         </ion-col>
       </ion-row>
     </ion-toolbar>
