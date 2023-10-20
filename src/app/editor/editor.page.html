@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-title slot="start">editor</ion-title>
     <!-- Zona para mostrar los nombres de usuarios activos -->
-    <div [ngClass]="isSaved ? 'saved' : 'unsaved'">
+    <div [ngClass]="isSaved ? 'saved' : 'unsaved'" style="float: right;">
       {{ saveStatus }}
     </div>
     
@@ -16,6 +16,16 @@
 
 <ion-content>
 
-  <div id="editor" style="height: 400px;"></div>
+  <!-- Zona del editor HTML -->
+  <div id="htmlEditor" style="height: 200px;"></div>
+
+  <!-- Zona del editor CSS -->
+  <div id="cssEditor" style="height: 200px;"></div>
+
+  <!-- Zona del editor JS -->
+  <div id="jsEditor" style="height: 200px;"></div>
+
+  <!-- Zona de vista previa -->
+  <iframe id="preview" style="width:100%; height:300px;"></iframe>
 
 </ion-content>

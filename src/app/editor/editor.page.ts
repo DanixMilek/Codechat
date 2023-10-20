@@ -1,9 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { getFirestore, doc, onSnapshot, updateDoc, collection, deleteDoc } from 'firebase/firestore';
+import { getFirestore, doc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { DocumentSnapshot } from 'firebase/firestore';
 import { AuthService } from 'src/app/auth.service';
-import Quill from 'quill';
+import * as ace from 'ace-builds';
+import 'ace-builds/src-noconflict/mode-html';
+import 'ace-builds/src-noconflict/mode-css';
+import 'ace-builds/src-noconflict/mode-javascript';
+
+import 'ace-builds/src-noconflict/theme-monokai'; // Tema que prefieras
+
 
 @Component({
   selector: 'app-editor',
@@ -11,20 +17,17 @@ import Quill from 'quill';
   styleUrls: ['./editor.page.scss'],
 })
 export class EditorPage implements OnInit {
-  public docContent: string = '';
   private docId: string | null = null;
   private docRef: any;
   private db: any;
-  private quill: any;
+  private htmlEditor: any;
+  private cssEditor: any;
+  private jsEditor: any;
   public grupoId: string | null = null;
   private updateTimeout?: any;
 
-  public activeUsers: string[] = [];
-
-  private isLoading: boolean = true; 
-
-  public isSaved: boolean = true; // suponemos que comienza en un estado guardado.
-  public saveStatus: string = "Todo guardado!";
+  public isSaved: boolean = true;
+  public saveStatus: string = 'Guardado';
 
 
   constructor(
@@ -37,56 +40,104 @@ export class EditorPage implements OnInit {
 
 
   ngOnInit() {
-    
     this.docId = this.activatedRoute.snapshot.paramMap.get('documentId');
     this.grupoId = this.activatedRoute.snapshot.queryParamMap.get('grupoId');
 
+    ace.config.set('basePath', 'assets/ace-builds');
+
     if (!this.docId) {
-        console.error('No se proporcionó docId.');
-        return;
+      console.error('No se proporcionó docId.');
+      return;
     }
-    this.quill = new Quill('#editor', {
-      theme: 'snow'
-    });
+
+    this.setupCodeEditors();
     this.docRef = doc(this.db, 'documentos', this.docId);
-    console.log(this.docId + " y el docREf: " + this.docRef);
-    this.quill.on('text-change', this.handleTextChange.bind(this));
-    this.loadDocument();
+    this.loadCodeFromDatabase();
+  }
+
+  setupCodeEditors() {
+    this.htmlEditor = ace.edit("htmlEditor");
+    this.htmlEditor.session.setMode("ace/mode/html");
+    this.htmlEditor.on('change', this.updatePreview.bind(this));
+    this.htmlEditor.on('change', this.handleCodeChange.bind(this));
+
+
+    this.cssEditor = ace.edit("cssEditor");
+    this.cssEditor.session.setMode("ace/mode/css");
+    this.cssEditor.on('change', this.updatePreview.bind(this));
+    this.cssEditor.on('change', this.handleCodeChange.bind(this));
+
+    this.jsEditor = ace.edit("jsEditor");
+    this.jsEditor.session.setMode("ace/mode/javascript");
+    this.jsEditor.on('change', this.updatePreview.bind(this));
+    this.jsEditor.on('change', this.handleCodeChange.bind(this));
+
+  }
+
+  updatePreview() {
+    console.log("updatePreview called");
+    const html = this.htmlEditor.getValue();
+    const css = this.cssEditor.getValue();
+    const js = this.jsEditor.getValue();
+
+    const iframe: any = document.getElementById('preview');
+    const iframeDocument = iframe.contentWindow.document; 
+    try{
+    iframeDocument.open();
+    iframeDocument.write(`
+        <style>
+            ${css}
+        </style>
+        ${html}
+        <script>
+            ${js}
+        </script>
+    `);
+    iframeDocument.close();
+    } catch (error) {
+      console.error("Error ejecutando el código del usuario:", error);
+      // También puedes mostrar algún mensaje al usuario aquí
+    }
+  }
+
+  loadCodeFromDatabase() {
+    onSnapshot(this.docRef, (docSnapshot: DocumentSnapshot) => {
+        if (docSnapshot.exists()) {
+            this.htmlEditor.setValue(docSnapshot.data()["html"] || "", 1);
+            this.cssEditor.setValue(docSnapshot.data()["css"] || "", 1);
+            this.jsEditor.setValue(docSnapshot.data()["js"] || "", 1);
+            this.updatePreview();
+        }
+    });
   }
 
     
-  loadDocument() {
-    onSnapshot(this.docRef, (docSnapshot: DocumentSnapshot) => {
-        if (docSnapshot.exists()) {
-            const serverContentJSON = docSnapshot.data()["content"];
-            const serverContent = JSON.parse(serverContentJSON);
-
-            this.quill.setContents(serverContent);
-            this.isLoading = false; // El contenido ha sido cargado
-        }
-    });
-  }
-  
-  handleTextChange() {
-    if (this.isLoading) return; 
-
-    this.isSaved = false;
-    this.saveStatus = "Guardando...";
+  handleCodeChange() {
+    console.log("handleCodeChange called");
+    this.isSaved = false;  // Cuando se produce un cambio, se marca como no guardado
+    this.saveStatus = 'Guardando...';
 
     clearTimeout(this.updateTimeout);
     this.updateTimeout = setTimeout(async () => {
-        const currentContentJSON = JSON.stringify(this.quill.getContents());
+        const htmlCode = this.htmlEditor.getValue();
+        const cssCode = this.cssEditor.getValue();
+        const jsCode = this.jsEditor.getValue();
+
         if (this.docRef) {
-            try {
-                await updateDoc(this.docRef, { id: this.docId, content: currentContentJSON });
-                this.isSaved = true;
-                this.saveStatus = "Todo guardado!";
-            } catch (error) {
-                this.saveStatus = "Error al guardar. Intenta de nuevo.";
-            }
+            await updateDoc(this.docRef, {  // Se agrega await para esperar que se complete la actualización
+                html: htmlCode,
+                css: cssCode,
+                js: jsCode
+            });
+            
+            // Una vez completada la actualización, cambia el estado a "Guardado"
+            this.isSaved = true;
+            this.saveStatus = 'Guardado';
+            this.updatePreview();
         }
-    }, 3500); // 3,5 segundos
+    }, 500);  // medio segundo
   }
+
 
 
   goBackToChat() {
