@@ -38,18 +38,42 @@ ion-list {
             --placeholder-color: var(--ion-placeholder-color);
             --border-color: var(--ion-border-color);
         }
+
     }
 }
 
 /* Botones */
 ion-button {
-    --background: transparent; 
+    padding: 1% 0%;
+    border: 2px solid   ;
     --color: var(--ion-text-color);
     --border-color: var(--ion-border-color);
-    margin: 10px 30%;
+    margin: 4% 3%;
     
     &:first-child {
         --background: var(--ion-color-contrast);
         --color: var(--ion-background-color);
     }
+}
+
+ion-item{
+    position: relative;
+    top: -6px;  
+    border-bottom: 1px;
+    margin: .4% 0;
+}
+
+ion-card-header{
+    height: 280px !important;
+}
+
+ion-label{
+    font-size: 20px !important ;
+    font-weight: 700;
+}
+
+
+#Btnvolver{
+    position: relative;
+    top: 10%;
 }

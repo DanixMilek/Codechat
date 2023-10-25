@@ -1,3 +1,5 @@
+$naranja : #ff7024;
+
 /* Estilo general de la página */
 ion-content {
     --background: var(--ion-background-color);
@@ -33,6 +35,7 @@ ion-list {
         }
 
         ion-input {
+            top: 40%;
             --background: var(--ion-input-background);
             --color: var(--ion-text-color);
             --placeholder-color: var(--ion-placeholder-color);
@@ -41,10 +44,162 @@ ion-list {
     }
 }
 
+
 /* Botones */
 ion-button {
     --background: transparent; 
     --color: var(--ion-text-color);
     --border-color: var(--ion-border-color);
-    margin: 10px 30%;
+    margin: 10px 33%;
+    font-weight: 700;
 }
+
+.btn-login {
+    border-radius: 10px;
+    margin: 10px 22.5%;
+    top: -23px;
+    position: relative;
+    bottom: 40px;
+}
+
+ion-card-header{
+    height: 560px !important;
+}
+
+ion-card-title{
+    font-size: 70px;
+    position: absolute;
+    left: 8%;
+}
+
+.title{
+    position: absolute;
+    margin: 0px 0px;
+    padding: 4.5% 0% 0% 0%;
+    left: 5px;    
+}
+
+.shadowtitle{
+    position: absolute;
+    margin: 0px 0px;
+    padding: 4% 0% 0% 0%;
+    left: 13px;
+}
+
+#c{
+    font-size: 80px;
+    margin-top: -2%;
+}
+
+#o{
+    margin-left: 20%;
+}
+#d{
+    margin-left: 36%;
+}
+#e{
+    margin-left: 52%;
+    margin-top: 8%;
+    rotate: 190deg;
+}
+#c2{
+    font-size: 80px;
+    margin-left: 27%;
+    margin-top: 23%;
+}
+#h{
+    margin-left: 49%;
+    margin-top: 26%;
+}
+#a{
+    margin-left: 65%;
+    margin-top: 26%;
+}
+#t{
+    margin-left: 77%;
+    margin-top: 26%;
+}
+#stick{
+    margin-left: 90%;
+    margin-top: 23%;
+    color: #1e1e1e;
+}
+
+#iconTitle{
+    transform: scale(0.6);
+    position: absolute;
+    top: 20%;
+    left: -4%;
+    margin: 10px;
+}
+
+.inputSession{
+    margin: 1% 0 0 0;
+    position: relative;
+    top: 360px;
+}
+
+ion-title{
+    font-size: 40px;
+}
+
+ion-item{
+    border: 6px solid;
+    position: relative;
+    top: 310px;
+}
+
+.register{
+    font-weight: 800;
+    position: relative;
+    right: 25%;
+}
+
+@media screen and (min-width: 600px) {
+    #c{
+        font-size: 120px;
+        margin: -5% 0% 0% 16%;
+    }
+    
+    #o{
+        font-size: 100px;
+        margin: -3% 0% 0% 28%;
+    }
+    #d{
+        font-size: 100px;
+        margin: -3% 0% 0% 39%;
+    }
+    #e{
+        font-size: 100px;
+        margin: 3% 0% 0% 48%;
+        rotate: 190deg;
+    }
+    #c2{
+        font-size: 120px;
+        margin: 10% 0% 0% 33%;
+    }
+    #h{
+        font-size: 100px;
+        margin: 12% 0% 0% 46%;
+    }
+    #a{
+        font-size: 100px;
+        margin: 12% 0% 0% 57%;
+    }
+    #t{
+        font-size: 100px;
+        margin: 12% 0% 0% 66%;
+    }
+    #stick{
+        font-size: 100px;
+        margin: 10% 0% 0% 74%;
+        color: #1e1e1e;
+    }
+    #iconTitle{
+        font-size: 70px;
+        position: absolute ;
+        top: 47%;
+        left: 35%;
+        margin: 20px;
+    }
+  }

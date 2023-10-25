@@ -1,6 +1,5 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Grupos</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="logout()">Cerrar Sesión</ion-button>
     </ion-buttons>
@@ -10,27 +9,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <ion-list>
-    <!-- Lista de Grupos -->
-    <ion-item *ngFor="let grupo of grupos">
-      <ion-item (click)="abrirChat(grupo.id)">
-        {{ grupo.nombre }}
-      </ion-item>
-      <ion-button color="danger" slot="end" (click)="eliminarDeGrupo(grupo.id)">
-        Eliminar
-      </ion-button>
-    </ion-item>
-  </ion-list>
+<ion-content color="medium-tint">
+  <ion-card>
+      <ion-title style="font-size:34px; position: relative; left: 23%;">Grupos</ion-title>
+      <ion-list>
+        <!-- Lista de Grupos -->
+        <ion-item class="row-cols-2 grupo" *ngFor="let grupo of grupos" style="top: -40%;">
+            <ion-button class="col-6 GroupBtn" (click)="abrirChat(grupo.id)">
+              {{ grupo.nombre }}
+            </ion-button>
+            <ion-button class="col-4 deleteBtn" color="danger" slot="end" (click)="eliminarDeGrupo(grupo.id)">
+              Eliminar
+            </ion-button>
+        </ion-item>
+      </ion-list>
+  </ion-card>
 
   <!-- Entrada de Código del Grupo -->
-  <ion-item>
-    <ion-label position="floating">Código del Grupo</ion-label>
-    <ion-input [(ngModel)]="codigoGrupo"></ion-input>
-  </ion-item>
 
   <!-- Botones para acciones -->
-  <ion-button expand="block" (click)="unirseAGrupo(codigoGrupo)">Unirse a Grupo por Código</ion-button>
-  <ion-button expand="block" (click)="agregarGrupo()">Agregar Grupo</ion-button>
-</ion-content>
+    <ion-button expand="full" class="GroupBtn2" (click)="agregarGrupo()">Crear Grupo</ion-button>       
+    <ion-button expand="full" class="GroupBtn2" (click)="unirseAGrupo(codigoGrupo)">Unirse a Grupo por Código</ion-button>
+    <ion-item id="codigo-bar">
+      <ion-label label="codigo" id="codigolabel" position="floating">Código del Grupo</ion-label>
+      <ion-input id="codigo" [(ngModel)]="codigoGrupo"></ion-input>
+    </ion-item>
+  </ion-content>
+
+  <ion-footer>
+    <ion-toolbar>
+      <ion-title style="font-size: 20px;">
+        Codechat💬<ion-icon name="code-slash-outline"></ion-icon>
+      </ion-title>
+    </ion-toolbar>
+  </ion-footer>
 

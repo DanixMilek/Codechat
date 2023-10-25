@@ -26,7 +26,7 @@
     }
 
     ion-item{
-        --background: var(--ion-background-color)!important;
+        --background: var(--background-btnGroup)!important;
         --color: var(--ion-text-color)!important;
     }
 
@@ -37,7 +37,7 @@
     }*/
     
     ion-button {
-        --background: var(--ion-button-background) !important;
+        --background: var(--background-btnGroup) !important;
         --color: var(--ion-button-color) !important;
         border: 1px solid var(--ion-button-border-color) !important;
     
@@ -57,3 +57,35 @@
         }
     }
 }
+
+.grupo{
+    margin: 0px -120px;
+    border: 1px solid;
+}
+
+.GroupBtn{
+    position: relative;
+    left: 50%;
+    padding: 0% -5%;
+}
+
+.deleteBtn{
+    margin: 0% 23% 0% 10%;   
+    width: 100px;
+}
+
+.GroupBtn2{
+    width: 95%;
+    font-size: 100%;
+    margin: 3% 2.5%;
+    padding: 3%;
+}
+
+#codigo-bar{
+    position: relative;
+    top: 1%;
+    border: 3px solid;
+    margin: 5% 2% 5% 2%;
+    
+}
+

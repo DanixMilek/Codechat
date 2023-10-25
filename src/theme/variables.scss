@@ -94,6 +94,23 @@
 
 /* Tema Dark */
 [data-theme='dark'] {
+  .inputSession{
+    border: 2px solid #fd5800;
+  }
+  ion-item.item-has-focus > ion-label{
+    color: #fd5800 !important;
+  }
+  .title{
+    color: #fd5800;
+  }
+  .btn-login{
+    border: 2px solid #fd5800;
+  }
+  .registerBar{
+    border: 2px solid #fd5800;
+  }
+  
+  --background-btnGroup: rgb(37, 37, 37);
   --ion-color-base: #121212;
   --ion-color-contrast: #FFFFFF;
   --ion-background-color: #121212;
