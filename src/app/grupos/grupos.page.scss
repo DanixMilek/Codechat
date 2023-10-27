@@ -58,27 +58,45 @@
     }
 }
 
+ion-title{
+    font-size:34px; 
+    position: relative; 
+    left: 30%;
+    color: var(--color-tema-opacity-5);
+}
+
 .grupo{
+    --border-color: var(--color-tema);
+    --border-style: solid;
+    --border-width: 2px;
     margin: 0px -120px;
     border: 1px solid;
 }
 
 .GroupBtn{
+    --border-color: var(--color-tema);
+    --border-style: solid;
+    --border-width: 2px;
     position: relative;
     left: 50%;
     padding: 0% -5%;
 }
 
-.deleteBtn{
+.deleteBtn{ 
+    --border-color: var(--color-tema);
+    --border-style: solid;
+    --border-width: 2px;
     margin: 0% 23% 0% 10%;   
     width: 100px;
 }
 
-.GroupBtn2{
+.GroupBtn2{  
+    --border-color: var(--color-tema);
+    --border-style: solid;
+    --border-width: 1px;
     width: 95%;
     font-size: 100%;
     margin: 3% 2.5%;
-    padding: 3%;
 }
 
 #codigo-bar{
@@ -87,5 +105,9 @@
     border: 3px solid;
     margin: 5% 2% 5% 2%;
     
+}
+
+#codigo-bar, ion-item, .item-inner{
+    border:3px solid var(--color-tema) !important;
 }
 

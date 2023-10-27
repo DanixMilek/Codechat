@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, AuthError, signOut} from 'firebase/auth';
 import { getFirestore, doc, updateDoc, setDoc, getDoc,} from 'firebase/firestore';
 import { ThemeService } from 'src/app/theme.service';
-
+import { AngularFireAuth } from "@angular/fire/compat/auth";
+import { Observable, map } from 'rxjs';
+import { Auth, onAuthStateChanged } from '@angular/fire/auth';
 @Injectable({
   providedIn: 'root'
 })
@@ -10,7 +12,8 @@ export class AuthService {
   private auth = getAuth();  // Inicialización de Firebase Auth
   private db = getFirestore();  // Inicialización de Firestore
   private userColor: string = '#FFFFFF'; // Color por defecto.
-  constructor(private ThemeService: ThemeService) { }
+  constructor(private ThemeService: ThemeService, 
+    private afAuth: AngularFireAuth) { }
 
   setUserColor(color: string): void {
     this.userColor = color;
@@ -30,7 +33,20 @@ export class AuthService {
       themeColor: this.ThemeService.getCurrentTheme() 
     });
   }
-  
+
+  isAuthenticated(): Observable<boolean> {
+    return new Observable((observer) => {
+      const unsubscribe = onAuthStateChanged(this.auth, (user) => {
+        if (user) {
+          observer.next(true);
+        } else {
+          observer.next(false);
+        }
+        observer.complete();
+        unsubscribe();
+      });
+    });
+  }
 
   currentUserId(): string | null {
     return this.auth.currentUser?.uid || null;

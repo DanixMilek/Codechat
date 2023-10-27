@@ -26,7 +26,7 @@
         <div class="message-details-container">
           <ng-container *ngIf="message.type == 'editor-link'; else normalMessage">
             Abrir en editor: <!-- Texto estático para depuración -->
-            <ion-button (click)="openEditor(message.documentId)">Abrir editor</ion-button>
+            <ion-button class="BtnEditor" fill="none" (click)="openEditor(message.documentId)">Abrir editor</ion-button>
           </ng-container>
           
           <ng-template #normalMessage>
@@ -66,19 +66,18 @@
   <ion-footer>
     <ion-toolbar>
       <ion-row>
-        <ion-col size="2">
+        <ion-col size="3">
           <ion-button expand="full" (mousedown)="startRecording()" (mouseup)="stopRecording()">grabar</ion-button>
         </ion-col>
-        <ion-col size="8">
+        <ion-col size="6">
           <ion-textarea [(ngModel)]="newMessage" placeholder="Escribir mensaje..." (keyup.enter)="sendMessage()"></ion-textarea>
-          <br>
-          <ion-progress-bar *ngIf="uploadingFile" [value]="uploadProgress"></ion-progress-bar>
-          <input type="file" (change)="onFileSelected($event)" accept="audio/*, video/*">
-          <br>
-          <br>
         </ion-col>
-        <ion-col size="2">
+        <ion-col size="3">
           <ion-button expand="full" (click)="sendMessage()" [disabled]="uploadingFile">Enviar</ion-button>
+        </ion-col>
+        <ion-col>
+            <ion-progress-bar *ngIf="uploadingFile" [value]="uploadProgress"></ion-progress-bar>
+            <input type="file" (change)="onFileSelected($event)" accept="audio/*, video/*">  
         </ion-col>
       </ion-row>
     </ion-toolbar>

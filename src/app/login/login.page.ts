@@ -45,7 +45,6 @@ export class LoginPage {
   ) { }
 
   async ngAfterViewInit(){
-
     // ANIMATION INFADE
     const animCin = this.animationCtrl.create()
     .addElement(this.SC.nativeElement)
@@ -155,13 +154,15 @@ export class LoginPage {
     .addElement(this.ST.nativeElement)
     .duration(300)
     .easing('step-start')
-    .fromTo('color', "#383838" ,"#ffffff");
+    .fromTo('color',"#383838","#ffffff");
     
     const iconTitle = this.animationCtrl.create()
     .addElement(this.iconTitle.nativeElement)
     .duration(300)
     .easing('step-start')
-    .fromTo('color', "#383838" ,"#ffffff");
+    .fromTo('filter',
+    "invert(100%) sepia(3%) saturate(2687%) hue-rotate(137deg) brightness(109%) contrast(101%)",
+    "invert(19%) sepia(14%) saturate(11%) hue-rotate(11deg) brightness(92%) contrast(88%) drop-shadow(0px 0px 30px var(--color-tema)");
 
     const animCursor = this.animationCtrl.create()
     .addElement(this.stick.nativeElement)

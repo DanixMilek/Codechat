@@ -12,6 +12,30 @@
   
   .saved,
   .unsaved {
+    background-color: var(--color-tema-opacity-2);
+    border-radius: 4px;
+    padding: 2%;
+    font-weight: bolder;
+    position: relative;
+    right: 20%;
     margin-left: 10px; // Separación del saveStatus del título.
   }
-  
+
+  .ace_editor{
+    font-size: 90%;
+  }
+
+  #preview{
+    background: var(--ion-background-editor-color);
+  }
+
+  #BtnVolver{
+    border: 2px solid var(--color-tema-opacity-5);
+    border-radius: 4px;
+  }
+
+  ion-icon{
+    font-size: 26px !important;
+    margin-right: 5%;
+  }
+

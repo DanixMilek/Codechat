@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { PerfilPageModule } from './perfil/perfil.module';
+import { AuthGuard } from './auth-guard.service';
 
 const routes: Routes = [
   {
@@ -21,18 +22,22 @@ const routes: Routes = [
   {
     path: 'chat/:grupoId',  // Nota el ':grupoId' como un parámetro de ruta.
     loadChildren: () => import('./chat/chat.module').then(m => m.ChatPageModule) 
+    ,canActivate: [AuthGuard]
   },
   {
     path: 'grupos',
     loadChildren: () => import('./grupos/grupos.module').then( m => m.GruposPageModule)
+    ,canActivate: [AuthGuard]
   },
   {
     path: 'perfil',
     loadChildren: () => import('./perfil/perfil.module').then( m => m.PerfilPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'editor/:documentId',  // Añade el segmento :documentId
-    loadChildren: () => import('./editor/editor.module').then(m => m.EditorPageModule)
+    loadChildren: () => import('./editor/editor.module').then(m => m.EditorPageModule),
+    canActivate: [AuthGuard]
   },   {
     path: 'splashscreen',
     loadChildren: () => import('./splashscreen/splashscreen.module').then( m => m.SplashscreenPageModule)

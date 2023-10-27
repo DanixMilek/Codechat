@@ -9,6 +9,10 @@ import 'ace-builds/src-noconflict/mode-css';
 import 'ace-builds/src-noconflict/mode-javascript';
 
 import 'ace-builds/src-noconflict/theme-monokai'; // Tema que prefieras
+import 'ace-builds/src-noconflict/theme-sqlserver';
+import 'ace-builds/src-noconflict/theme-gob';
+
+import { ThemeService } from '../theme.service';
 
 
 @Component({
@@ -33,13 +37,15 @@ export class EditorPage implements OnInit {
   constructor(
     private authService: AuthService,
     private activatedRoute: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private themeService: ThemeService
   ) {
     this.db = getFirestore();
   }
 
 
   ngOnInit() {
+    
     this.docId = this.activatedRoute.snapshot.paramMap.get('documentId');
     this.grupoId = this.activatedRoute.snapshot.queryParamMap.get('grupoId');
 
@@ -53,7 +59,29 @@ export class EditorPage implements OnInit {
     this.setupCodeEditors();
     this.docRef = doc(this.db, 'documentos', this.docId);
     this.loadCodeFromDatabase();
+
+    
+    this.themeService.theme$.subscribe((theme) => {
+      this.changeEditorTheme(theme);
+    });
   }
+
+  changeEditorTheme(theme: string) {
+    if(theme=='terminal'){
+      this.htmlEditor.setTheme(`ace/theme/gob`);
+      this.cssEditor.setTheme(`ace/theme/gob`);
+      this.jsEditor.setTheme(`ace/theme/gob`);
+    }else if(theme=='dark'){
+      this.htmlEditor.setTheme(`ace/theme/monokai`);
+      this.cssEditor.setTheme(`ace/theme/monokai`);
+      this.jsEditor.setTheme(`ace/theme/monokai`);
+    }else if(theme=='light'){
+      this.htmlEditor.setTheme(`ace/theme/sqlserver`);
+      this.cssEditor.setTheme(`ace/theme/sqlserver`);
+      this.jsEditor.setTheme(`ace/theme/sqlserver`);
+    }
+}
+
 
   setupCodeEditors() {
     this.htmlEditor = ace.edit("htmlEditor");

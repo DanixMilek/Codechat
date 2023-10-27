@@ -1,17 +1,18 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title slot="start">editor</ion-title>
+    <ion-buttons slot="start">
+      <ion-button id="BtnVolver" (click)="goBackToChat()">Volver al chat</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-title slot="start"><ion-icon name="code-slash-outline"></ion-icon>Editor de Código</ion-title>
     <!-- Zona para mostrar los nombres de usuarios activos -->
     <div [ngClass]="isSaved ? 'saved' : 'unsaved'" style="float: right;">
       {{ saveStatus }}
     </div>
-    
   </ion-toolbar>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="goBackToChat()">Volver al chat</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
+
 </ion-header>
 
 <ion-content>
