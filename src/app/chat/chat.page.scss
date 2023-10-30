@@ -1,5 +1,4 @@
 @import "~highlight.js/styles/default.css";
-$naranja : #ff7024;
 
 // Estilos generales
 // .title-content {
@@ -76,8 +75,8 @@ ion-list {
 }
 
 .message-content {
-  border: 2.5px solid #ff71244b;
-  background-color: #000000;
+  border: 2.5px solid var(--color-tema);
+  background-color: var(--ion-background-color);
   padding: 10px;
   border-radius: 5px;
   display: flex;
@@ -86,6 +85,7 @@ ion-list {
   margin: 10% 0% 0% 0%;
   
   .message-username {
+    color: var(--ion-text-color);
     margin-right: 5px;
     flex: 0 0 auto; // No permitas que el nombre del usuario crezca o se contraiga
     align-self: flex-start;
@@ -98,6 +98,7 @@ ion-list {
     flex: 1 1 auto; // Permitir que este contenedor crezca y ocupe el espacio restante
     
     .message-text {
+      color: var(--ion-text-color);
       margin-bottom: 5px;
       word-break: break-word; // Esto permitirá que las palabras largas se rompan si es necesario
     
@@ -195,6 +196,7 @@ ion-footer {
 .title-grupo {
   font-size: 1.2rem;
   font-weight: bold;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   overflow: auto;
   white-space: nowrap;
   width: 200px;
@@ -202,7 +204,10 @@ ion-footer {
 
 .codigo-grupo {
   font-size: 0.8rem;
-  color: #888;
+  color: var(--ion-text-color);
+  opacity: 0.8;
+  position: relative;
+  right: 10%;
 }
 
 /* Estilos para los mensajes */
@@ -236,9 +241,8 @@ ion-col{
   justify-content: center;
   text-align: center;
 
-  border: 1.5px solid #ff71244b;
-  color: #fff;
-  background-color: #000000;
+  border: 1.5px solid var(--color-tema-opacity-5);
+  color: var(--ion-text-color);
 }
 
 .GroupSend ion-col{
@@ -256,4 +260,9 @@ ion-col{
 
 .progress-buffer-bar{
   width: 10% !important;
+}
+
+.BtnEditor{   
+  color: var(--ion-text-color);
+  border: 2px solid var(--color-tema);
 }

@@ -1,59 +1,5 @@
-$violeta: rgba(140,82,254,255);
-$violetaClaro: rgba(198, 169, 255, 1);
-$violetaDeg: linear-gradient(0deg, rgb(140,82,254), rgb(198, 169, 255));
-$border-color: $violetaDeg;
 $naranja : #ff7024;
 
-:root {
-	--ion-color-naranja: #d95e1c;
-	--ion-color-naranja-rgb: 217,94,28;
-	--ion-color-naranja-contrast: #ffffff;
-	--ion-color-naranja-contrast-rgb: 255,255,255;
-	--ion-color-naranja-shade: #bf5319;
-	--ion-color-naranja-tint: #dd6e33;
-    
-	--ion-color-negro-tenue: #383838;
-	--ion-color-negro-tenue-rgb: 56,56,56;
-	--ion-color-negro-tenue-contrast: #ffffff;
-	--ion-color-negro-tenue-contrast-rgb: 255,255,255;
-	--ion-color-negro-tenue-shade: #313131;
-	--ion-color-negro-tenue-tint: #4c4c4c;
-
-	--ion-color-blanco: #ffffff;
-	--ion-color-blanco-rgb: 255,255,255;
-	--ion-color-blanco-contrast: #000000;
-	--ion-color-blanco-contrast-rgb: 0,0,0;
-	--ion-color-blanco-shade: #e0e0e0;
-	--ion-color-blanco-tint: #ffffff;
-}
-
-.ion-color-naranja {
-	--ion-color-base: var(--ion-color-naranja);
-	--ion-color-base-rgb: var(--ion-color-naranja-rgb);
-	--ion-color-contrast: var(--ion-color-naranja-contrast);
-	--ion-color-contrast-rgb: var(--ion-color-naranja-contrast-rgb);
-	--ion-color-shade: var(--ion-color-naranja-shade);
-	--ion-color-tint: var(--ion-color-naranja-tint);
-}
-
-.ion-color-negro-tenue {
-	--ion-color-base: var(--ion-color-negro-tenue);
-	--ion-color-base-rgb: var(--ion-color-negro-tenue-rgb);
-	--ion-color-contrast: var(--ion-color-negro-tenue-contrast);
-	--ion-color-contrast-rgb: var(--ion-color-negro-tenue-contrast-rgb);
-	--ion-color-shade: var(--ion-color-negro-tenue-shade);
-	--ion-color-tint: var(--ion-color-negro-tenue-tint);
-}
-
-
-.ion-color-blanco {
-	--ion-color-base: var(--ion-color-blanco);
-	--ion-color-base-rgb: var(--ion-color-blanco-rgb);
-	--ion-color-contrast: var(--ion-color-blanco-contrast);
-	--ion-color-contrast-rgb: var(--ion-color-blanco-contrast-rgb);
-	--ion-color-shade: var(--ion-color-blanco-shade);
-	--ion-color-tint: var(--ion-color-blanco-tint);
-}
 /* Estilo general de la página */
 ion-content {
     --background: var(--ion-background-color);
@@ -110,11 +56,10 @@ ion-button {
 
 .btn-login {
     border-radius: 10px;
-    border: 5px solid $naranja;
     margin: 10px 22.5%;
-    top: -23px;
     position: relative;
-    bottom: 40px;
+    bottom: 10px;
+    left: 10%;
 }
 
 ion-card-header{
@@ -131,10 +76,12 @@ ion-card-title{
     position: absolute;
     margin: 0px 0px;
     padding: 4.5% 0% 0% 0%;
-    left: 5px;    
+    left: 5px;
+    text-shadow: 11px 6px 3px rgba(0,0,0,0.85);
 }
 
 .shadowtitle{
+    color: #1e1e1e;
     position: absolute;
     margin: 0px 0px;
     padding: 4% 0% 0% 0%;
@@ -181,23 +128,18 @@ ion-card-title{
 }
 
 #iconTitle{
-    font-size: 70px;
-    position: absolute ;
-    top: 47%;
-    left: 20%;
+    filter:invert(100%) sepia(3%) saturate(2687%) hue-rotate(137deg) brightness(109%) contrast(101%);
+    transform: scale(0.4);
+    position: absolute;
+    top: 20%;
+    left: -4%;
     margin: 10px;
 }
 
 .inputSession{
     margin: 1% 0 0 0;
     position: relative;
-    top: 360px;
-}
-
-#i-heart, #i-code{
-    position: relative;
-    top: 10px;
-    left: -13px;
+    top: 400px;
 }
 
 ion-title{
@@ -205,21 +147,15 @@ ion-title{
 }
 
 ion-item{
-    border: 6px solid #1e1e1e;
+    border: 6px solid;
     position: relative;
     top: 310px;
 }
 
 .register{
     font-weight: 800;
-    color: #ffffff;
     position: relative;
-    right: 25%;
-}
-
-.registerBar{
-    background-color: $naranja;
-    border: 2px solid #ffffff;
+    right: 30%;
 }
 
 @media screen and (min-width: 600px) {
@@ -263,10 +199,17 @@ ion-item{
         color: #1e1e1e;
     }
     #iconTitle{
-        font-size: 70px;
-        position: absolute ;
-        top: 47%;
-        left: 35%;
-        margin: 20px;
+        transform: scale(0.2);
+        position: absolute;
+        top: -13%;
+        left: -4%;
+        margin: 10px;
     }
+    .btn-login {
+        border-radius: 10px;
+        margin: 10px 22.5%;
+        position: relative;
+        bottom: 20px;
+        left: 15%;
+    }    
   }

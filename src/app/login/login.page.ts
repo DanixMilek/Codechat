@@ -1,14 +1,15 @@
-import { AfterViewInit, Component, ElementRef, ViewChild} from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from 'src/app/auth.service'; // Asume que tienes un servicio de autenticación creado en una carpeta 'services'
 import { AnimationController } from '@ionic/angular';
+import { error } from 'console';
+import { AuthService } from 'src/app/auth.service'; // Asume que tienes un servicio de autenticación creado en una carpeta 'services'
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
 })
-export class LoginPage implements AfterViewInit{
+export class LoginPage {
   isAlertOpen = false;
   public alertButtons = ['Confirmar'];
 
@@ -35,6 +36,7 @@ export class LoginPage implements AfterViewInit{
 
   email: string = '';
   password: string = '';
+  error: string = '';
 
   constructor(
     private authService: AuthService,
@@ -43,7 +45,6 @@ export class LoginPage implements AfterViewInit{
   ) { }
 
   async ngAfterViewInit(){
-
     // ANIMATION INFADE
     const animCin = this.animationCtrl.create()
     .addElement(this.SC.nativeElement)
@@ -153,13 +154,15 @@ export class LoginPage implements AfterViewInit{
     .addElement(this.ST.nativeElement)
     .duration(300)
     .easing('step-start')
-    .fromTo('color', "#383838" ,"#ffffff");
+    .fromTo('color',"#383838","#ffffff");
     
     const iconTitle = this.animationCtrl.create()
     .addElement(this.iconTitle.nativeElement)
     .duration(300)
     .easing('step-start')
-    .fromTo('color', "#383838" ,"#ffffff");
+    .fromTo('filter',
+    "invert(100%) sepia(3%) saturate(2687%) hue-rotate(137deg) brightness(109%) contrast(101%) drop-shadow(0px 0px 3px #1e1e1e)",
+    "invert(0%) sepia(0%) saturate(100%) hue-rotate(11deg) brightness(300%) contrast(300%) drop-shadow(0px 0px 30px var(--color-tema)");
 
     const animCursor = this.animationCtrl.create()
     .addElement(this.stick.nativeElement)
@@ -206,8 +209,9 @@ export class LoginPage implements AfterViewInit{
       })
       .catch((error: any) => {
           // Maneja el error (mostrar un mensaje, por ejemplo)
-          // console.error('Error en inicio de sesión:', error);
+          console.error('Error en inicio de sesión:', error);
           // alert('Error en inicio de sesión: ' + error.message);
+          this.error = error.message;
           this.setOpen(true);
       });
   }

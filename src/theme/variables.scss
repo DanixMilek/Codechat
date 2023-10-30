@@ -83,6 +83,29 @@
 
 /* Tema Terminal */
 [data-theme='terminal'] {
+    // Configuración Personalizada
+  .inputSession{
+    border: 2px solid #05d613;
+  }
+  ion-item.item-has-focus > ion-label{
+    color: #05d613 !important;
+  }
+  .title{
+    color: #05d613;
+  }
+  .btn-login{
+    border: 2px solid #05d613;
+  }
+  .registerBar{
+    color: white;
+    border: 2px solid #05d613;
+  }
+  --ion-background-editor-color: #000000;
+  --color-tema-opacity-2: #05d61339; 
+  --color-tema-opacity-5: #05d61377;
+  --color-tema: #05d613;
+  --background-btnGroup: rgb(0, 0, 0);
+  // -----------------------------------------------------------------------------------  
   --ion-color-base: #000000;
   --ion-color-contrast: #00FF00;
   --ion-background-color: #000000;
@@ -93,18 +116,64 @@
 }
 
 /* Tema Dark */
-[data-theme='dark'] {
+[data-theme='dark'] {  
+  // Configuración Personalizada
+  .inputSession{
+    border: 2px solid #fd5800;
+  }
+  ion-item.item-has-focus > ion-label{
+    color: #fd5800 !important;
+  }
+  .title{
+    color: #fd5800;
+  }
+  .btn-login{
+    border: 2px solid #fd5800;
+  }
+  .registerBar{
+    color: white;
+    border: 2px solid #fd5800;
+  }
+  --ion-background-editor-color: #1f1f1f;
+  --color-tema-opacity-2: #fd59003f; 
+  --color-tema-opacity-5: #fd590084;
+  --color-tema: #fd5800;
+  --background-btnGroup: rgb(37, 37, 37);
+  // -----------------------------------------------------------------------------------
   --ion-color-base: #121212;
   --ion-color-contrast: #FFFFFF;
   --ion-background-color: #121212;
   --ion-text-color: #FFFFFF;
-  --ion-border-color: #FFFFFF;
+  // --ion-border-color: #FFFFFF;
   --ion-placeholder-color: rgba(255,255,255,0.5);
   --ion-input-background: rgba(255,255,255,0.1);
 }
 
 /* Tema Light */
 [data-theme='light'] {
+    // Configuración Personalizada
+  .inputSession{
+    border: 2px solid #6e00fd;
+  }
+  ion-item.item-has-focus > ion-label{
+    color: #6e00fd !important;
+  }
+  .title{
+    color: #6e00fd;
+  }
+  .btn-login{
+    border: 2px solid #6e00fd;
+  }
+  .registerBar{
+    color: rgb(0, 0, 0);
+    border: 2px solid #6e00fd;
+  }
+  --ion-background-editor-color: #e3e3e3;
+  --color-tema-opacity-2: #6e00fd48; 
+  --color-tema-opacity-5: #6e00fd81;
+  --color-tema: #6e00fd;
+  --background-btnGroup: rgb(223, 223, 223);
+  // -----------------------------------------------------------------------------------
   --ion-color-base: #FFFFFF;
   --ion-color-contrast: #000000;
   --ion-background-color: #FFFFFF;

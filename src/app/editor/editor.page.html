@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button id="BtnVolver" (click)="goBackToChat()">Volver al chat</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-title slot="start"><ion-icon name="code-slash-outline"></ion-icon>Editor de Código</ion-title>
+    <!-- Zona para mostrar los nombres de usuarios activos -->
+    <div [ngClass]="isSaved ? 'saved' : 'unsaved'" style="float: right;">
+      {{ saveStatus }}
+    </div>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <!-- Zona del editor HTML -->
+  <div id="htmlEditor" style="height: 200px;"></div>
+
+  <!-- Zona del editor CSS -->
+  <div id="cssEditor" style="height: 200px;"></div>
+
+  <!-- Zona del editor JS -->
+  <div id="jsEditor" style="height: 200px;"></div>
+
+  <!-- Zona de vista previa -->
+  <iframe id="preview" style="width:100%; height:300px;"></iframe>
+
+</ion-content>

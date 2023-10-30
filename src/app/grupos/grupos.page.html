@@ -11,18 +11,16 @@
 
 <ion-content color="medium-tint">
   <ion-card>
-      <ion-title style="font-size:34px; position: relative; left: 23%;">Grupos</ion-title>
+      <ion-title>Grupos</ion-title>
       <ion-list>
         <!-- Lista de Grupos -->
         <ion-item class="row-cols-2 grupo" *ngFor="let grupo of grupos" style="top: -40%;">
-          <ion-buttons class="grupo-element" slot="start">
             <ion-button class="col-6 GroupBtn" (click)="abrirChat(grupo.id)">
               {{ grupo.nombre }}
             </ion-button>
-            <ion-button class="col-4 deleteBtn" color="danger" slot="end" (click)="eliminarDeGrupo(grupo.id)">
+            <ion-button class="col-4 deleteBtn" slot="end" (click)="eliminarDeGrupo(grupo.id)">
               Eliminar
             </ion-button>
-          </ion-buttons>
         </ion-item>
       </ion-list>
   </ion-card>
@@ -30,8 +28,8 @@
   <!-- Entrada de Código del Grupo -->
 
   <!-- Botones para acciones -->
-    <ion-button expand="full" class="GroupBtn2" (click)="agregarGrupo()">Crear Grupo</ion-button>       
-    <ion-button expand="full" class="GroupBtn2" (click)="unirseAGrupo(codigoGrupo)">Unirse a Grupo por Código</ion-button>
+    <ion-button fill="outline" class="GroupBtn2" (click)="agregarGrupo()">Crear Grupo</ion-button>       
+    <ion-button fill="outline" class="GroupBtn2" (click)="unirseAGrupo(codigoGrupo)">Unirse a Grupo por Código</ion-button>
     <ion-item id="codigo-bar">
       <ion-label label="codigo" id="codigolabel" position="floating">Código del Grupo</ion-label>
       <ion-input id="codigo" [(ngModel)]="codigoGrupo"></ion-input>

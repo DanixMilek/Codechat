@@ -195,21 +195,68 @@ export class ChatPage implements OnInit {
   // Cargar mensajes de Firestore
   private async addMessageToFirestore(data: any) {
     try {
-      const messagesRef = collection(this.db, 'messages');
-      await addDoc(messagesRef, data);
-      this.newMessage = '';
-      this.fileURL = null;
-      this.fileType = null;
-      this.scrollToBottom();
+        const messagesRef = collection(this.db, 'messages');
+
+        if (data.type === 'editor-link') {
+            // Aquí manejas el envío de un mensaje que es un enlace al editor.
+            // La estructura básica podría ser algo así:
+            console.log("hola");
+            const editorLinkMessage = {
+                type: 'editor-link',
+                timestamp: new Date(),
+                documentId: data.documentId,
+                grupoId: data.grupoId, 
+                username: data.username,
+                text: 'Haz clic para abrir el editor',
+                // ... otros campos que normalmente incluyes en un mensaje, como el usuario, etc.
+            };
+            console.log("Agregando mensaje de enlace de editor a Firestore...");
+            await addDoc(messagesRef, editorLinkMessage);
+           console.log("Mensaje de enlace de editor agregado.");
+
+
+        } else {
+            // Tu código existente para enviar un mensaje tradicional
+            await addDoc(messagesRef, data);
+            this.newMessage = '';
+            this.fileURL = null;
+            this.fileType = null;
+            this.scrollToBottom();
+        }
     } catch (error) {
-      console.error("Error al enviar mensaje: ", error);
+        console.error("Error al enviar mensaje: ", error);
     }
+ }
+
+
+  async createEditorDocument(): Promise<string> {
+    // Aquí, estamos usando Firestore. Ajusta según tu configuración.
+    const newDoc = await addDoc(collection(this.db, 'documentos'), {
+      content: '',  // contenido inicial vacío
+      created: new Date(),
+      // ... cualquier otro metadato que necesites
+    });
+    return newDoc.id;
   }
+  
 
   async sendMessage() {
+
     const username = await this.authService.getUsername();
     const userColor = await this.authService.getUserColor();  // Asumiendo que has añadido una función para obtener el color en authService
-
+    
+    if (this.newMessage.trim() == "/CreateEditor") {
+      const docId = await this.createEditorDocument();
+      // Envía un mensaje especial que será interpretado como un enlace al editor
+      this.addMessageToFirestore({
+        type: 'editor-link',
+        documentId: docId,
+        grupoId: this.grupoId, 
+        username: username || 'Anonimo',
+        // ... otros campos necesarios
+      });
+    } else {
+    
     if ((this.newMessage.trim().length > 0 || this.fileURL) && username) {
         const messageData = {
             text: this.newMessage,
@@ -226,6 +273,7 @@ export class ChatPage implements OnInit {
     // Limpiar la URL del archivo y el tipo de archivo después de enviar
     this.fileURL = null;
     this.fileType = null;
+    }
   }
 
 
@@ -240,20 +288,24 @@ export class ChatPage implements OnInit {
     const q = query(messagesRef, where('grupoId', '==', this.grupoId), orderBy('timestamp'));
   
     onSnapshot(q, (querySnapshot) => {
+      console.log("Cambios en el documento:", querySnapshot.docChanges());  // Nuevo log
       querySnapshot.docChanges().forEach(change => {
+          console.log(change.type);
           if (change.type === "added" && !this.messageIds[change.doc.id]) {
               const messageData = change.doc.data();
-              
+              console.log(change.type);
               // Si el color del mensaje es uno de los colores por defecto, reemplazarlo
               // con el color predeterminado basado en el tema actual.
               if (this.isDefaultMessageColor(messageData["color"])) {
                   messageData["color"] = this.authService.getDefaultChatColorForTheme();
                   console.log(messageData["color"]);
               }
-  
+              console.log("Nuevo mensaje agregado:", messageData); 
               this.messages.push(messageData);
               this.messageIds[change.doc.id] = true;
               this.cdRef.markForCheck();
+              this.cdRef.detectChanges();  // Forza una detección de cambios
+
           }
       });
     });
@@ -338,7 +390,14 @@ export class ChatPage implements OnInit {
       return text;
   }
 
-
+  openEditor(documentId: string) {
+    // En chat.page.ts o donde sea que llames al editor
+    const username = this.authService.getUsername();
+    this.router.navigate(['/editor', documentId], {
+      queryParams: { grupoId: this.grupoId, username: username }
+    });
+  }
+  
 
   Volver() {
     this.router.navigate(['/grupos']);
