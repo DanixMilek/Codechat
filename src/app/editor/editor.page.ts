@@ -163,7 +163,7 @@ export class EditorPage implements OnInit {
             this.saveStatus = 'Guardado';
             this.updatePreview();
         }
-    }, 500);  // medio segundo
+    }, 3500);  // medio segundo
   }
 
 
