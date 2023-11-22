@@ -74,6 +74,7 @@ ion-title{
 }
 
 .GroupBtn{
+    color: var(--ion-text-color) !important;
     --border-color: var(--color-tema);
     --border-style: solid;
     --border-width: 2px;
@@ -83,6 +84,7 @@ ion-title{
 }
 
 .deleteBtn{ 
+    --color: var(--ion-text-color) !important;
     --border-color: var(--color-tema);
     --border-style: solid;
     --border-width: 2px;
