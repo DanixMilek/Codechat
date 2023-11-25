@@ -2,11 +2,12 @@
   <ion-toolbar>
     <ion-title>
       <div class="title-content">
-        <span class="title-grupo">{{ nombreGrupo }}</span>
+        <span class="title-grupo">{{ this.nombreGrupo }}</span>
         <span class="codigo-grupo">({{ codigoGrupo }})</span>
       </div>
     </ion-title>
     <ion-buttons slot="end">
+      <ion-button (click)="openModal()">Editar</ion-button>
       <ion-button (click)="Volver()">Volver</ion-button>
     </ion-buttons>
   </ion-toolbar>

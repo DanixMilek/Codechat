@@ -7,10 +7,12 @@ import { IonContent } from '@ionic/angular';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { getStorage } from 'firebase/storage';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
-
+import { ModalController } from '@ionic/angular';
+import { ModalNombreGrupoComponent } from '../chat/modal-nombre-grupo/modal-nombre-grupo.component';
 //Imports Capacitor
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { GruposService } from '../grupos.service';
 //-----------------
 
 interface MessageFragment {
@@ -52,16 +54,45 @@ export class ChatPage implements OnInit {
     private router: Router,
     private activatedRoute: ActivatedRoute,
     private sanitizer: DomSanitizer,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
+    private modalController: ModalController,private gruposService: GruposService
   ) {
     this.db = getFirestore();
   }
 
   ngOnInit() {
+    this.gruposService.grupoId$.subscribe((grupoId) => {
+      // Realiza acciones necesarias cuando se emite el evento (por ejemplo, actualización de datos)
+      this.grupoId = grupoId;
+      // Llama a las funciones que necesitas para cargar los datos actualizados
+    });
     this.grupoId = this.activatedRoute.snapshot.paramMap.get('grupoId')!;
     this.loadGroupNameAndCode();
     this.loadMessages();
   }
+
+  async openModal() {
+    const modal = await this.modalController.create({
+      component: ModalNombreGrupoComponent,
+      componentProps: {
+        grupoId: this.grupoId,
+      },
+    });
+
+  modal.onDidDismiss().then((result) => {
+    if (result.data && result.data.dismissed && result.data.nuevoNombre) {
+      // El modal se cerró con éxito, y hay un nuevo nombre
+      // Aquí puedes tomar decisiones adicionales si es necesario
+
+      // Por ejemplo, podrías navegar a la misma ruta para forzar la recarga
+      this.router.navigateByUrl(`/chat/${this.grupoId}`, { skipLocationChange: true }).then(() => {
+        this.router.navigate([`chat/${this.grupoId}`]);
+      });
+    }
+  });
+
+  return await modal.present();
+}
 
   isValidUrl(url: string): boolean {
     try {
