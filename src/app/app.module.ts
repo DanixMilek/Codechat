@@ -6,6 +6,7 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { NewlineToBreakPipe } from './newline-to-break.pipe';
 
+import { FilePicker } from '@ionic-native/file-picker/ngx';
 
 import { AngularFireModule } from '@angular/fire/compat'; 
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
@@ -27,6 +28,7 @@ import { ModalNombreGrupoComponent } from './chat/modal-nombre-grupo/modal-nombr
     AngularFirestoreModule],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    FilePicker,
     AuthService, // Proporciona el servicio Auth en el módulo raíz
   ],
   bootstrap: [AppComponent],

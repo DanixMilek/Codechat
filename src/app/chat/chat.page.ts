@@ -11,9 +11,16 @@ import { ModalController } from '@ionic/angular';
 import { ModalNombreGrupoComponent } from '../chat/modal-nombre-grupo/modal-nombre-grupo.component';
 //Imports Capacitor
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import {Camera, CameraResultType, CameraSource, GalleryPhoto } from '@capacitor/camera';
+//import { Plugins } from '@capacitor/core';
+//const { Gallery } = Plugins;
 import { GruposService } from '../grupos.service';
 //-----------------
+//import { Camera, CameraOptions } from '@ionic-native/camera/ngx';
+import { File as FileC } from '@ionic-native/file/ngx';
+import { FilePath } from '@ionic-native/file-path/ngx';
+import { Camera as CameraC, CameraOptions } from '@ionic-native/camera/ngx';
+
 
 interface MessageFragment {
   type: 'text' | 'code';
@@ -50,6 +57,9 @@ export class ChatPage implements OnInit {
   private db: any;
 
   constructor(
+    private camera: CameraC,
+    private file: FileC,
+    private filePath: FilePath,
     private authService: AuthService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -254,7 +264,27 @@ export class ChatPage implements OnInit {
     return { detectedFileType, fileCategory };
   }
 
+  async openGallery() {
+    try {
+      const image = await Camera.getPhoto({
+        quality: 90,
+        allowEditing: false,
+        resultType: CameraResultType.Uri,
+        source: CameraSource.Photos,
+      });
   
+      if (image.webPath) {
+        const blob = await fetch(image.webPath).then((r) => r.blob());
+        const file = new File([blob], 'uploaded-file', { type: blob.type });
+  
+        this.uploadFile(file);
+      } else {
+        console.error("La propiedad webPath está indefinida en la imagen capturada.");
+      }
+    } catch (error) {
+      console.error("Error al seleccionar archivo:", error);
+    }
+  }
 
   private scrollToBottom(): void {
     setTimeout(() => {
