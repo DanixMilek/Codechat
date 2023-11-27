@@ -7,6 +7,13 @@ import { IonContent } from '@ionic/angular';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { getStorage } from 'firebase/storage';
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
+import { ModalController } from '@ionic/angular';
+import { ModalNombreGrupoComponent } from '../chat/modal-nombre-grupo/modal-nombre-grupo.component';
+//Imports Capacitor
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { GruposService } from '../grupos.service';
+//-----------------
 
 interface MessageFragment {
   type: 'text' | 'code';
@@ -47,16 +54,45 @@ export class ChatPage implements OnInit {
     private router: Router,
     private activatedRoute: ActivatedRoute,
     private sanitizer: DomSanitizer,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
+    private modalController: ModalController,private gruposService: GruposService
   ) {
     this.db = getFirestore();
   }
 
   ngOnInit() {
+    this.gruposService.grupoId$.subscribe((grupoId) => {
+      // Realiza acciones necesarias cuando se emite el evento (por ejemplo, actualización de datos)
+      this.grupoId = grupoId;
+      // Llama a las funciones que necesitas para cargar los datos actualizados
+    });
     this.grupoId = this.activatedRoute.snapshot.paramMap.get('grupoId')!;
     this.loadGroupNameAndCode();
     this.loadMessages();
   }
+
+  async openModal() {
+    const modal = await this.modalController.create({
+      component: ModalNombreGrupoComponent,
+      componentProps: {
+        grupoId: this.grupoId,
+      },
+    });
+
+  modal.onDidDismiss().then((result) => {
+    if (result.data && result.data.dismissed && result.data.nuevoNombre) {
+      // El modal se cerró con éxito, y hay un nuevo nombre
+      // Aquí puedes tomar decisiones adicionales si es necesario
+
+      // Por ejemplo, podrías navegar a la misma ruta para forzar la recarga
+      this.router.navigateByUrl(`/chat/${this.grupoId}`, { skipLocationChange: true }).then(() => {
+        this.router.navigate([`chat/${this.grupoId}`]);
+      });
+    }
+  });
+
+  return await modal.present();
+}
 
   isValidUrl(url: string): boolean {
     try {
@@ -122,47 +158,81 @@ export class ChatPage implements OnInit {
     }
   }
 
+  //Funciones Modificadas con Capacitor
   async onFileSelected(event: any) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      const file = input.files[0];
-      this.uploadFile(file);
+    try {
+      const image = await Camera.getPhoto({
+        quality: 90,
+        allowEditing: false,
+        resultType: CameraResultType.Uri,
+        source: CameraSource.Photos,
+      });
+  
+      if (image.webPath) {
+        const blob = await fetch(image.webPath).then((r) => r.blob());
+        const file = new File([blob], 'uploaded-file', { type: blob.type });
+  
+        this.uploadFile(file);
+      } else {
+        console.error("La propiedad webPath está indefinida en la imagen capturada.");
+      }
+    } catch (error) {
+      console.error("Error al seleccionar archivo:", error);
     }
   }
 
   async uploadFile(file: File) {
-    const storage = getStorage();
-    
-    const { detectedFileType, fileCategory } = this.determineFileTypeAndCategory(file);
-    
-    this.fileType = detectedFileType;
-
-    const uniqueFileName = `${new Date().toISOString()}-${file.name}`;
-
-    const storageRef = ref(storage, `${fileCategory}/` + uniqueFileName);
-
-    const uploadTask = uploadBytesResumable(storageRef, file);
-
-    this.uploadingFile = true; // Al inicio del proceso
-
-    uploadTask.on('state_changed', 
-      snapshot => {
-        this.uploadProgress = (snapshot.bytesTransferred / snapshot.totalBytes);
-        console.log(`Carga es ${this.uploadProgress * 100}% completa`);
-        this.cdRef.markForCheck(); 
-      },
-      error => {
-        console.error("Error al cargar archivo:", error);
-        this.uploadingFile = false; // Si hay un error
-      },
-      async () => {
-        this.fileURL = await getDownloadURL(uploadTask.snapshot.ref);
-        console.log('URL del archivo:', this.fileURL);
-        this.uploadingFile = false; // Al finalizar la carga
-      }
-    );
+    try {
+      const { detectedFileType, fileCategory } = this.determineFileTypeAndCategory(file);
+      this.fileType = detectedFileType;
+  
+      const tempDirectory = Directory.Cache;
+      const tempFile = await Filesystem.writeFile({
+        path: file.name,
+        data: file,
+        directory: tempDirectory,
+      });
+      const tempFileContent = await Filesystem.readFile({
+        path: tempFile.uri,
+        directory: tempDirectory,
+      });
+  
+      const tempFileBlob = new Blob([tempFileContent.data], { type: file.type });
+  
+      const storageRef = ref(getStorage(), `${fileCategory}/` + tempFile.uri);
+  
+      const uploadTask = uploadBytesResumable(storageRef, tempFileBlob);
+  
+      this.uploadingFile = true; // Al inicio del proceso
+  
+      uploadTask.on('state_changed',
+        snapshot => {
+          this.uploadProgress = (snapshot.bytesTransferred / snapshot.totalBytes);
+          console.log(`Carga es ${this.uploadProgress * 100}% completa`);
+          this.cdRef.markForCheck();
+        },
+        error => {
+          console.error("Error al cargar archivo:", error);
+          this.uploadingFile = false; // Si hay un error
+        },
+        async () => {
+          this.fileURL = await getDownloadURL(uploadTask.snapshot.ref);
+          console.log('URL del archivo:', this.fileURL);
+  
+          await Filesystem.deleteFile({
+            path: tempFile.uri,
+            directory: tempDirectory,
+          });
+  
+          this.uploadingFile = false; // Al finalizar la carga
+        }
+      );
+    } catch (error) {
+      console.error("Error al procesar archivo:", error);
+      this.uploadingFile = false;
+    }
   }
-
+  //-----------------------------------
   determineFileTypeAndCategory(file: File): { detectedFileType: string, fileCategory: string } {
     let detectedFileType: string;
     let fileCategory: string;

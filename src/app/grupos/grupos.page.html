@@ -15,10 +15,10 @@
       <ion-list>
         <!-- Lista de Grupos -->
         <ion-item class="row-cols-2 grupo" *ngFor="let grupo of grupos" style="top: -40%;">
-            <ion-button class="col-6 GroupBtn" (click)="abrirChat(grupo.id)">
+            <ion-button color="var(--ion-text-color)" class="col-6 GroupBtn" (click)="abrirChat(grupo.id)">
               {{ grupo.nombre }}
             </ion-button>
-            <ion-button class="col-4 deleteBtn" slot="end" (click)="eliminarDeGrupo(grupo.id)">
+            <ion-button color="var(--ion-text-color)" class="col-4 deleteBtn" slot="end" (click)="eliminarDeGrupo(grupo.id)">
               Eliminar
             </ion-button>
         </ion-item>

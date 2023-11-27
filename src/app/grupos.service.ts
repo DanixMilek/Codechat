@@ -4,6 +4,7 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore, collection, doc, getDoc, addDoc, getDocs, where, updateDoc } from 'firebase/firestore';
 import { query as firestoreQuery } from 'firebase/firestore';
 import { DocumentSnapshot } from 'firebase/firestore';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 
 @Injectable({
@@ -13,8 +14,15 @@ export class GruposService {
 
   private db = getDatabase();
   private auth = getAuth();
-
+  private grupoIdSource = new Subject<string>();
+  grupoId$ = this.grupoIdSource.asObservable();
+  
   constructor() { }
+
+
+  setGrupoId(grupoId: string) {
+    this.grupoIdSource.next(grupoId);
+  }
   
 
   async unirseAGrupoPorCodigo(codigo: string): Promise<void> {

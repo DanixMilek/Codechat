@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Cambiar Nombre del Grupo
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Contenido del modal para cambiar el nombre del grupo -->
+  <ion-label>Nuevo Nombre:</ion-label>
+  <ion-input [(ngModel)]="nuevoNombre" placeholder="Ingrese el nuevo nombre"></ion-input>
+
+  <ion-button (click)="cambiarNombre()">Cambiar Nombre</ion-button>
+</ion-content>
